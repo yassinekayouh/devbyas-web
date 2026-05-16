@@ -868,6 +868,422 @@ p { font-weight: 600; }
 }
 @keyframes float { to { transform: translateY(-6px) rotate(10deg); } }
 
+/* ============================================================
+   PORTFOLIO MOCKS — Animated UI previews
+============================================================ */
+
+/* ── Shared keyframes ── */
+@keyframes pmPulseOp  { 0%,100%{opacity:.45}  50%{opacity:1} }
+@keyframes pmPulseSc  { 0%,100%{transform:scale(1)} 50%{transform:scale(1.05)} }
+@keyframes pmShimmer  { 0%{background-position:-150% 0} 100%{background-position:250% 0} }
+@keyframes pmSlideUp  { 0%,8%{opacity:0;transform:translateY(6px)} 22%,76%{opacity:1;transform:translateY(0)} 92%,100%{opacity:0;transform:translateY(-4px)} }
+@keyframes pmSlideR   { 0%,8%{opacity:0;transform:translateX(-6px)} 22%,76%{opacity:1;transform:translateX(0)} 92%,100%{opacity:0;transform:translateX(5px)} }
+@keyframes pmRotate   { to{transform:rotate(360deg)} }
+@keyframes pmBtnGlow  { 0%,100%{opacity:1} 50%{opacity:.8;transform:scale(1.02)} }
+
+/* Reset pour tous les mocks pm-* */
+.project__mock-content[class*=" pm-"] {
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+  height: 100%;
+  background: rgba(0,0,0,.22);
+}
+
+/* ══════════════════════════════════════════
+   1. NOVA STUDIO — blobs flottants + nav + hero
+══════════════════════════════════════════ */
+@keyframes pmBlob1 { 0%,100%{transform:translate(0,0)scale(1)} 50%{transform:translate(9px,-7px)scale(1.12)} }
+@keyframes pmBlob2 { 0%,100%{transform:translate(0,0)scale(1)} 50%{transform:translate(-7px,5px)scale(.9)} }
+@keyframes pmNovaExpand { 0%,5%{width:0;opacity:0} 18%,78%{opacity:1} 88%,100%{width:100%;opacity:0} }
+
+.pm-nova { position:relative }
+
+.pm-blob {
+  position:absolute; border-radius:50%;
+  filter:blur(14px); pointer-events:none; z-index:0;
+}
+.pm-blob--1 {
+  width:75px;height:75px;
+  background:radial-gradient(circle,rgba(124,58,237,.5),transparent 70%);
+  top:-18px;right:-12px;
+  animation:pmBlob1 4s ease-in-out infinite;
+}
+.pm-blob--2 {
+  width:55px;height:55px;
+  background:radial-gradient(circle,rgba(6,182,212,.38),transparent 70%);
+  bottom:8px;left:-8px;
+  animation:pmBlob2 5s ease-in-out infinite;
+}
+
+.pm-nova-inner {
+  position:relative;z-index:1;
+  padding:8px 10px;
+  display:flex;flex-direction:column;gap:7px;
+}
+
+.pm-nav {
+  display:flex;align-items:center;gap:5px;
+  padding:4px 6px;
+  background:rgba(255,255,255,.05);border-radius:4px;
+}
+.pm-nav-logo {
+  width:15px;height:7px;border-radius:2px;
+  background:linear-gradient(90deg,var(--c1),var(--c2));
+}
+.pm-nav-links { display:flex;gap:5px;flex:1;justify-content:center }
+.pm-nav-links i {
+  display:block;width:18px;height:3px;border-radius:2px;
+  background:rgba(255,255,255,.15);
+  animation:pmPulseOp 3s ease-in-out infinite;
+}
+.pm-nav-links i:nth-child(2){animation-delay:.5s}
+.pm-nav-links i:nth-child(3){animation-delay:1s}
+.pm-nav-cta {
+  width:24px;height:7px;border-radius:6px;
+  background:linear-gradient(90deg,var(--c1),var(--c2));
+  animation:pmPulseSc 2s ease-in-out infinite;
+}
+
+.pm-nova-hero { display:flex;flex-direction:column;gap:5px }
+.pm-nova-badge {
+  display:inline-flex;align-self:flex-start;
+  font-size:6.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:#a78bfa;
+  background:rgba(124,58,237,.15);
+  border:1px solid rgba(124,58,237,.3);
+  border-radius:20px;padding:2px 6px;
+  animation:pmPulseOp 3s ease-in-out infinite;
+}
+.pm-nova-h1 {
+  height:9px;border-radius:3px;
+  background:rgba(255,255,255,.2);
+  animation:pmNovaExpand 4.5s ease-in-out infinite;
+}
+.pm-nova-h2 {
+  height:7px;border-radius:3px;
+  background:rgba(255,255,255,.11);
+  animation:pmNovaExpand 4.5s ease-in-out infinite;animation-delay:.55s;
+}
+.pm-nova-actions { display:flex;gap:5px;margin-top:2px }
+.pm-nova-btn {
+  height:12px;width:38px;border-radius:6px;
+  background:linear-gradient(90deg,var(--c1),var(--c2));
+  animation:pmBtnGlow 2.5s ease-in-out infinite;
+}
+.pm-nova-ghost {
+  height:12px;width:28px;border-radius:6px;
+  border:1px solid rgba(255,255,255,.18);
+}
+
+.pm-nova-strip { display:flex;gap:4px }
+.pm-nova-strip > div {
+  flex:1;height:28px;border-radius:4px;
+  background:rgba(255,255,255,.06);
+  animation:pmPulseOp 2.5s ease-in-out infinite;
+}
+.pm-nova-strip>div:nth-child(1){animation-delay:0s;background:rgba(124,58,237,.2)}
+.pm-nova-strip>div:nth-child(2){animation-delay:.5s}
+.pm-nova-strip>div:nth-child(3){animation-delay:1s}
+.pm-nova-strip>div:nth-child(4){animation-delay:1.5s}
+
+/* ══════════════════════════════════════════
+   2. ATELIER LUMEN — e-shop shimmer + grid
+══════════════════════════════════════════ */
+.pm-lumen { display:flex;flex-direction:column }
+
+.pm-lumen-product {
+  display:flex;gap:8px;padding:8px 10px;flex:1;
+}
+.pm-lumen-img {
+  width:50px;height:50px;border-radius:7px;
+  background:linear-gradient(135deg,var(--c1),var(--c2));
+  flex-shrink:0;position:relative;overflow:hidden;
+}
+.pm-lumen-shimmer {
+  position:absolute;inset:0;
+  background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.38) 50%,transparent 70%);
+  background-size:200% 100%;
+  animation:pmShimmer 1.8s linear infinite;
+}
+.pm-lumen-info { display:flex;flex-direction:column;gap:4px;justify-content:center }
+.pm-lumen-badge {
+  display:inline-block;font-size:6px;letter-spacing:.08em;text-transform:uppercase;
+  background:rgba(236,72,153,.2);color:#f9a8d4;
+  border-radius:10px;padding:1px 5px;align-self:flex-start;
+  animation:pmPulseOp 2s ease-in-out infinite;
+}
+.pm-lumen-name {
+  width:55px;height:6px;border-radius:2px;background:rgba(255,255,255,.2);
+  animation:pmSlideR 4s ease-in-out infinite;
+}
+.pm-lumen-price {
+  font-size:9px;font-weight:700;
+  background:linear-gradient(90deg,var(--c1),var(--c2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.pm-lumen-btn {
+  font-size:7px;letter-spacing:.04em;
+  background:linear-gradient(90deg,var(--c1),var(--c2));
+  border-radius:10px;padding:3px 8px;color:white;align-self:flex-start;
+  animation:pmBtnGlow 2.5s ease-in-out infinite;
+}
+.pm-lumen-grid { display:flex;gap:4px;padding:0 10px 8px }
+.pm-lumen-thumb {
+  flex:1;aspect-ratio:1;border-radius:5px;
+  position:relative;overflow:hidden;
+  background:rgba(255,255,255,.04);
+}
+.pm-lumen-thumb::after {
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,var(--c1),var(--c2));
+  opacity:.55;
+  animation:pmPulseOp 3s ease-in-out infinite;
+}
+.pm-lumen-thumb:nth-child(2)::after{animation-delay:.6s;opacity:.4}
+.pm-lumen-thumb:nth-child(3)::after{animation-delay:1.2s;opacity:.35}
+
+/* ══════════════════════════════════════════
+   3. DASHBOARD VOLTA — KPIs + bar chart animé
+══════════════════════════════════════════ */
+@keyframes pmVoltaBar {
+  0%,100%{transform:scaleY(var(--s0))}
+  40%    {transform:scaleY(var(--s1))}
+  75%    {transform:scaleY(var(--s2))}
+}
+@keyframes pmVoltaCount { 0%,100%{opacity:.65} 50%{opacity:1} }
+@keyframes pmVoltaSpark {
+  0%  {stroke-dashoffset:220}
+  60%,100%{stroke-dashoffset:0}
+}
+
+.pm-volta { display:flex;flex-direction:column;padding:7px 8px;gap:6px }
+
+.pm-volta-kpis { display:flex;gap:4px }
+.pm-volta-kpi {
+  flex:1;padding:4px 5px;
+  background:rgba(6,182,212,.08);
+  border:1px solid rgba(6,182,212,.18);
+  border-radius:5px;display:flex;flex-direction:column;gap:2px;
+}
+.pm-volta-val {
+  font-size:8px;font-weight:700;
+  background:linear-gradient(90deg,var(--c1),var(--c2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:pmVoltaCount 2s ease-in-out infinite;
+}
+.pm-volta-kpi:nth-child(2) .pm-volta-val{animation-delay:.5s}
+.pm-volta-kpi:nth-child(3) .pm-volta-val{animation-delay:1s}
+.pm-volta-lbl { font-size:5.5px;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.06em }
+
+.pm-volta-chart {
+  flex:1;display:flex;align-items:flex-end;gap:3px;min-height:38px;
+}
+.pm-volta-bar {
+  flex:1;height:36px;border-radius:2px 2px 0 0;
+  background:linear-gradient(180deg,var(--c1),var(--c2));
+  transform-origin:bottom;opacity:.85;
+  animation:pmVoltaBar 3.5s ease-in-out infinite;
+}
+.pm-volta-bar:nth-child(1){animation-delay:0s}
+.pm-volta-bar:nth-child(2){animation-delay:.3s}
+.pm-volta-bar:nth-child(3){animation-delay:.6s}
+.pm-volta-bar:nth-child(4){animation-delay:.9s}
+.pm-volta-bar:nth-child(5){animation-delay:1.2s}
+.pm-volta-bar:nth-child(6){animation-delay:1.5s}
+.pm-volta-bar:nth-child(7){animation-delay:1.8s}
+
+.pm-volta-spark { width:100%;height:20px;display:block }
+.pm-volta-polyline {
+  stroke-dasharray:220;
+  animation:pmVoltaSpark 3s ease-out infinite;
+}
+
+/* ══════════════════════════════════════════
+   4. MAISON ROSA — galerie coulissante + dots
+══════════════════════════════════════════ */
+@keyframes pmRosaGallery {
+  0%,20%  {transform:translateX(0%)}
+  28%,50% {transform:translateX(-33.333%)}
+  58%,80% {transform:translateX(-66.666%)}
+  88%,100%{transform:translateX(0%)}
+}
+@keyframes pmRosaDot0 { 0%,24%{opacity:1;width:12px} 25%,100%{opacity:.3;width:5px} }
+@keyframes pmRosaDot1 { 0%,26%{opacity:.3;width:5px} 28%,53%{opacity:1;width:12px} 54%,100%{opacity:.3;width:5px} }
+@keyframes pmRosaDot2 { 0%,56%{opacity:.3;width:5px} 58%,83%{opacity:1;width:12px} 84%,100%{opacity:.3;width:5px} }
+
+.pm-rosa { display:flex;flex-direction:column }
+
+.pm-rosa-wrap {
+  height:64px;overflow:hidden;position:relative;
+  margin:4px;border-radius:5px;
+}
+.pm-rosa-gallery {
+  display:flex;width:300%;height:100%;
+  animation:pmRosaGallery 9s ease-in-out infinite;
+}
+.pm-rosa-slide {
+  width:33.333%;height:100%;
+  background:linear-gradient(135deg,var(--c1),var(--c2));
+}
+.pm-rosa-slide--2{background:linear-gradient(225deg,var(--c2),var(--c1))}
+.pm-rosa-slide--3{background:linear-gradient(315deg,var(--c1) 25%,var(--c2))}
+
+.pm-rosa-dots {
+  position:absolute;bottom:5px;left:50%;transform:translateX(-50%);
+  display:flex;gap:3px;align-items:center;
+}
+.pm-rosa-dot {
+  height:5px;border-radius:3px;
+  background:rgba(255,255,255,.85);
+}
+.pm-rosa-dot:nth-child(1){animation:pmRosaDot0 9s ease-in-out infinite}
+.pm-rosa-dot:nth-child(2){animation:pmRosaDot1 9s ease-in-out infinite}
+.pm-rosa-dot:nth-child(3){animation:pmRosaDot2 9s ease-in-out infinite}
+
+.pm-rosa-caption { padding:5px 8px;display:flex;flex-direction:column;gap:4px }
+.pm-rosa-title {
+  height:7px;border-radius:2px;background:rgba(255,255,255,.2);width:55%;
+  animation:pmSlideUp 9s ease-in-out infinite;
+}
+.pm-rosa-sub {
+  height:5px;border-radius:2px;background:rgba(255,255,255,.1);width:38%;
+  animation:pmSlideUp 9s ease-in-out infinite;animation-delay:.5s;
+}
+.pm-rosa-tags { display:flex;gap:4px }
+.pm-rosa-tags > div {
+  height:7px;width:30px;border-radius:10px;
+  background:rgba(255,255,255,.08);
+  animation:pmPulseOp 4s ease-in-out infinite;
+}
+.pm-rosa-tags>div:nth-child(2){animation-delay:.7s;width:22px}
+
+/* ══════════════════════════════════════════
+   5. CAFÉ BORÉAL — menu animé + CTA pulsant
+══════════════════════════════════════════ */
+@keyframes pmBorealInd {
+  0%,28%  {transform:translateX(0)}
+  34%,61% {transform:translateX(calc(100% + 4px))}
+  67%,94% {transform:translateX(calc(200% + 8px))}
+  100%    {transform:translateX(0)}
+}
+@keyframes pmBorealItem {
+  0%,8%   {opacity:0;transform:translateX(-7px)}
+  20%,76% {opacity:1;transform:translateX(0)}
+  90%,100%{opacity:0;transform:translateX(6px)}
+}
+@keyframes pmBorealCta {
+  0%,100%{box-shadow:0 0 0 0 rgba(16,185,129,.5)}
+  50%    {box-shadow:0 0 0 5px rgba(16,185,129,0)}
+}
+
+.pm-boreal { display:flex;flex-direction:column;padding:7px 8px;gap:6px }
+
+.pm-boreal-tabs {
+  display:flex;gap:4px;position:relative;
+}
+.pm-boreal-tab {
+  flex:1;font-size:6.5px;text-align:center;
+  padding:3px 4px;border-radius:8px;
+  color:rgba(255,255,255,.38);background:rgba(255,255,255,.04);
+}
+.pm-boreal-tab.is-active{color:white}
+.pm-boreal-indicator {
+  position:absolute;inset:0;
+  width:calc(33.33% - 2.5px);
+  background:linear-gradient(90deg,var(--c1),var(--c2));
+  border-radius:8px;opacity:.22;
+  animation:pmBorealInd 9s ease-in-out infinite;
+}
+
+.pm-boreal-items { display:flex;flex-direction:column;gap:5px }
+.pm-boreal-item {
+  display:flex;align-items:center;gap:6px;
+  animation:pmBorealItem 4.5s ease-in-out infinite;
+  animation-delay:var(--di,0s);
+}
+.pm-boreal-dot {
+  width:6px;height:6px;border-radius:50%;
+  background:linear-gradient(135deg,var(--c1),var(--c2));flex-shrink:0;
+  animation:pmPulseSc 2s ease-in-out infinite;animation-delay:var(--di,0s);
+}
+.pm-boreal-line {
+  flex:1;height:5px;border-radius:2px;background:rgba(255,255,255,.12);
+}
+.pm-boreal-price {
+  font-size:7px;font-weight:700;
+  background:linear-gradient(90deg,var(--c1),var(--c2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.pm-boreal-cta {
+  font-size:7px;letter-spacing:.05em;text-align:center;
+  background:linear-gradient(90deg,var(--c1),var(--c2));
+  border-radius:8px;padding:5px;color:white;
+  animation:pmBorealCta 2s ease-in-out infinite;
+}
+
+/* ══════════════════════════════════════════
+   6. ORBIT MUSIC — vinyl tournant + égaliseur
+══════════════════════════════════════════ */
+@keyframes pmOrbitEq {
+  0%  {transform:scaleY(.15)}
+  100%{transform:scaleY(var(--peak,1))}
+}
+@keyframes pmOrbitGlow {
+  0%,100%{filter:drop-shadow(0 0 8px rgba(124,58,237,.5))}
+  50%    {filter:drop-shadow(0 0 20px rgba(244,114,182,.75))}
+}
+@keyframes pmNeedle {
+  0%,100%{transform:rotate(-18deg) translateX(2px)}
+  50%    {transform:rotate(-5deg) translateX(2px)}
+}
+
+.pm-orbit { display:flex;flex-direction:column;align-items:center;padding:6px 8px;gap:5px }
+
+.pm-orbit-scene {
+  position:relative;display:flex;align-items:center;justify-content:center;
+  height:52px;
+}
+.pm-orbit-record {
+  width:48px;height:48px;border-radius:50%;
+  background:
+    radial-gradient(circle at 50% 50%, #0d0d0d 21%, transparent 22%),
+    repeating-radial-gradient(circle at center, #181818 0, #222 1.5px, #181818 3px),
+    linear-gradient(135deg,var(--c1),var(--c2));
+  animation:pmRotate 4s linear infinite, pmOrbitGlow 2s ease-in-out infinite;
+  position:relative;
+}
+.pm-orbit-grooves {
+  position:absolute;inset:0;border-radius:50%;
+  background:repeating-radial-gradient(circle at center,transparent 0,transparent 3px,rgba(0,0,0,.08) 3.5px,transparent 4px);
+}
+.pm-orbit-label {
+  position:absolute;inset:32%;border-radius:50%;
+  background:linear-gradient(135deg,var(--c1),var(--c2));
+}
+.pm-orbit-needle {
+  position:absolute;left:calc(50% + 20px);top:1px;
+  width:2px;height:18px;
+  background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.2));
+  border-radius:1px;transform-origin:top center;
+  animation:pmNeedle 4s ease-in-out infinite;
+}
+
+.pm-orbit-info { display:flex;flex-direction:column;align-items:center;gap:2px }
+.pm-orbit-track { font-size:7.5px;font-weight:600;color:rgba(255,255,255,.9);letter-spacing:.04em }
+.pm-orbit-artist { font-size:6.5px;color:rgba(255,255,255,.35);letter-spacing:.15em;text-transform:uppercase }
+
+.pm-orbit-eq {
+  display:flex;align-items:flex-end;gap:2px;height:18px;width:90%;
+}
+.pm-orbit-bar {
+  flex:1;height:100%;border-radius:1px 1px 0 0;
+  background:linear-gradient(180deg,var(--c1),var(--c2));
+  transform-origin:bottom;
+  animation:pmOrbitEq .55s ease-in-out infinite alternate;
+  animation-delay:var(--di,0s);
+}
+
 .project__info {
   display: flex;
   justify-content: space-between;
@@ -3436,10 +3852,11 @@ body.modal-open { overflow: hidden; }
   background: rgba(255,255,255,.03);
   border: 1px solid rgba(255,255,255,.08);
   border-radius: 20px;
-  padding: 2rem;
+  padding: 1.5rem;
   position: relative;
   overflow: hidden;
 }
+.mc-lighthouse { padding: 1.5rem 1.25rem; }
 .mc-card::before {
   content: '';
   position: absolute;
@@ -3651,7 +4068,7 @@ body.modal-open { overflow: hidden; }
 .mc-legend__item--after::before  { background: linear-gradient(90deg, #7C3AED, #06B6D4); }
 
 @media (min-width: 900px) {
-  .mc-bottom-row { display: grid; grid-template-columns: 1fr 1.4fr; }
+  .mc-bottom-row { display: grid; grid-template-columns: 1.3fr 1fr; }
 }
 @media (max-width: 640px) {
   .mc-rings { grid-template-columns: repeat(2, 1fr); }

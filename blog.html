@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="google" content="notranslate" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#0A0A0F" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%237C3AED'/%3E%3Cstop offset='50%25' stop-color='%23EC4899'/%3E%3Cstop offset='100%25' stop-color='%2306B6D4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%230A0A0F'/%3E%3Cpath d='M10 10l-4 6 4 6M22 10l4 6-4 6M19 8l-6 16' stroke='url(%23g)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+<title>Blog — DEVBYYAS</title>
+<meta name="description" content="Conseils, tutoriels et coulisses sur la performance web, le SEO, le design et le process de création." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://api.fontshare.com" />
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<style>
+/* ── Blog-specific styles ── */
+.blog-hero {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 5rem var(--pad-x) 2.5rem;
+  text-align: center;
+  position: relative;
+}
+.blog-hero::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 50%; transform: translateX(-50%);
+  width: 600px; height: 300px;
+  background: radial-gradient(ellipse at center, rgba(124,58,237,.14) 0%, transparent 70%);
+  pointer-events: none;
+}
+.blog-hero__eyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: .7rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.2rem;
+}
+.blog-hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  font-weight: 700;
+  letter-spacing: -.03em;
+  line-height: 1.1;
+  margin-bottom: 1.1rem;
+  background: linear-gradient(135deg, #fff 40%, #a78bfa);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.blog-hero__sub {
+  font-size: 1.05rem;
+  color: var(--text-dim);
+  max-width: 540px;
+  margin: 0 auto;
+  line-height: 1.65;
+}
+
+/* ── Filters ── */
+.blog-filters {
+  display: flex;
+  gap: .5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: var(--container);
+  margin: 2rem auto 3rem;
+  padding: 0 var(--pad-x);
+}
+.blog-filter {
+  font-family: var(--font-mono);
+  font-size: .7rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: .45rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.1);
+  background: transparent;
+  color: var(--text-mute);
+  cursor: pointer;
+  transition: all .2s var(--ease);
+}
+.blog-filter:hover { border-color: rgba(124,58,237,.4); color: #a78bfa; }
+.blog-filter.is-active {
+  background: linear-gradient(135deg, rgba(124,58,237,.2), rgba(6,182,212,.2));
+  border-color: rgba(124,58,237,.4);
+  color: #a78bfa;
+}
+
+/* ── Grid ── */
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--pad-x) 6rem;
+}
+@media (max-width: 980px) { .blog-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .blog-grid { grid-template-columns: 1fr; } }
+
+/* ── Article card ── */
+.blog-card {
+  display: flex;
+  flex-direction: column;
+  background: rgba(255,255,255,.03);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 18px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color .3s var(--ease), transform .3s var(--ease), box-shadow .3s var(--ease);
+}
+.blog-card:hover {
+  border-color: rgba(124,58,237,.35);
+  transform: translateY(-4px);
+  box-shadow: 0 24px 64px -20px rgba(124,58,237,.3);
+}
+.blog-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(124,58,237,.5), rgba(6,182,212,.4), transparent);
+  pointer-events: none;
+}
+.blog-card { position: relative; }
+
+/* Cover zone */
+.blog-cover {
+  aspect-ratio: 16 / 9;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Animated cover backgrounds — one per article */
+@keyframes bcFloat { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(8px,-6px) scale(1.08)} }
+@keyframes bcFloat2{ 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(-6px,5px) scale(.93)} }
+@keyframes bcBar    { 0%,100%{transform:scaleY(var(--a))} 50%{transform:scaleY(var(--b))} }
+@keyframes bcRotate { to { transform:rotate(360deg) } }
+@keyframes bcSpark  { 0%{stroke-dashoffset:180} 100%{stroke-dashoffset:0} }
+@keyframes bcType   { 0%,5%{width:0;opacity:0} 20%,80%{opacity:1;width:100%} 95%,100%{opacity:0} }
+@keyframes bcPulse  { 0%,100%{opacity:.5} 50%{opacity:1} }
+@keyframes bcSlide  { 0%,20%{transform:translateX(0%)} 30%,50%{transform:translateX(-33.33%)} 60%,80%{transform:translateX(-66.66%)} 88%,100%{transform:translateX(0%)} }
+
+/* Cover 1 — performance / speed */
+.bc-speed {
+  background: linear-gradient(135deg, #0d0d14 0%, #10112a 100%);
+  display: flex; align-items: center; justify-content: center;
+}
+.bc-speed__blob {
+  position: absolute; border-radius: 50%; filter: blur(18px);
+}
+.bc-speed__blob:nth-child(1) {
+  width: 120px; height: 120px;
+  background: radial-gradient(circle, rgba(124,58,237,.5), transparent 70%);
+  top: -20px; left: 10%;
+  animation: bcFloat 4s ease-in-out infinite;
+}
+.bc-speed__blob:nth-child(2) {
+  width: 80px; height: 80px;
+  background: radial-gradient(circle, rgba(6,182,212,.4), transparent 70%);
+  bottom: -10px; right: 10%;
+  animation: bcFloat2 5s ease-in-out infinite;
+}
+.bc-speed__arc {
+  position: relative; z-index: 1;
+  width: 90px; height: 45px;
+  border: 8px solid rgba(255,255,255,.06);
+  border-bottom: none;
+  border-radius: 90px 90px 0 0;
+  overflow: hidden;
+}
+.bc-speed__arc::after {
+  content: '';
+  position: absolute;
+  inset: -8px; bottom: 0;
+  border: 8px solid transparent;
+  border-top-color: #7C3AED;
+  border-left-color: #EC4899;
+  border-radius: 90px 90px 0 0;
+  animation: bcRotate 3s linear infinite;
+}
+.bc-speed__val {
+  position: absolute; z-index: 2;
+  font-family: var(--font-display); font-size: 2rem; font-weight: 700;
+  background: linear-gradient(90deg, #7C3AED, #06B6D4);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  bottom: 10px; left: 50%; transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+/* Cover 2 — SEO / search */
+.bc-seo {
+  background: linear-gradient(135deg, #0a1020 0%, #0d1a0f 100%);
+  display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 6px;
+  padding: 16px;
+}
+.bc-seo__row {
+  display: flex; align-items: center; gap: 8px; width: 100%;
+}
+.bc-seo__rank {
+  font-family: var(--font-mono); font-size: .65rem; font-weight: 700;
+  width: 20px; text-align: center;
+  animation: bcPulse 2s ease-in-out infinite;
+}
+.bc-seo__row:nth-child(1) .bc-seo__rank { color: #10B981; }
+.bc-seo__row:nth-child(2) .bc-seo__rank { color: #06B6D4; animation-delay:.3s }
+.bc-seo__row:nth-child(3) .bc-seo__rank { color: rgba(255,255,255,.3); animation-delay:.6s }
+.bc-seo__bar-wrap { flex: 1; height: 8px; background: rgba(255,255,255,.06); border-radius: 4px; overflow: hidden; }
+.bc-seo__bar { height: 100%; border-radius: 4px; animation: bcPulse 2.5s ease-in-out infinite; }
+.bc-seo__row:nth-child(1) .bc-seo__bar { width: 88%; background: linear-gradient(90deg,#10B981,#06B6D4); }
+.bc-seo__row:nth-child(2) .bc-seo__bar { width: 64%; background: linear-gradient(90deg,#06B6D4,#3B82F6); animation-delay:.4s }
+.bc-seo__row:nth-child(3) .bc-seo__bar { width: 41%; background: rgba(255,255,255,.15); animation-delay:.8s }
+.bc-seo__label {
+  font-family: var(--font-mono); font-size: .55rem; text-transform: uppercase; letter-spacing: .1em;
+  color: #10B981; position: absolute; top: 10px; right: 12px;
+  animation: bcPulse 2s ease-in-out infinite;
+}
+
+/* Cover 3 — Design / custom */
+.bc-design {
+  background: linear-gradient(135deg, #1a0a20 0%, #0a0a1a 100%);
+  display: flex; align-items: center; justify-content: center;
+}
+.bc-design__grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+  padding: 16px;
+}
+.bc-design__cell {
+  aspect-ratio: 1; border-radius: 6px;
+  animation: bcPulse 2s ease-in-out infinite;
+}
+.bc-design__cell:nth-child(1){background:linear-gradient(135deg,#7C3AED,#EC4899);animation-delay:0s}
+.bc-design__cell:nth-child(2){background:rgba(255,255,255,.06);animation-delay:.2s}
+.bc-design__cell:nth-child(3){background:rgba(255,255,255,.06);animation-delay:.4s}
+.bc-design__cell:nth-child(4){background:rgba(255,255,255,.06);animation-delay:.6s}
+.bc-design__cell:nth-child(5){background:linear-gradient(135deg,#EC4899,#F59E0B);animation-delay:.8s}
+.bc-design__cell:nth-child(6){background:rgba(255,255,255,.06);animation-delay:1s}
+.bc-design__cell:nth-child(7){background:rgba(255,255,255,.06);animation-delay:1.2s}
+.bc-design__cell:nth-child(8){background:rgba(255,255,255,.06);animation-delay:1.4s}
+.bc-design__cell:nth-child(9){background:linear-gradient(135deg,#06B6D4,#7C3AED);animation-delay:1.6s}
+
+/* Cover 4 — Process / timeline */
+.bc-process {
+  background: linear-gradient(135deg, #0a100d 0%, #0d1020 100%);
+  display: flex; align-items: center; flex-direction: column; justify-content: center; gap: 8px;
+  padding: 16px;
+}
+.bc-process__step {
+  display: flex; align-items: center; gap: 8px; width: 100%;
+  animation: bcPulse 3s ease-in-out infinite;
+}
+.bc-process__step:nth-child(2){animation-delay:.5s}
+.bc-process__step:nth-child(3){animation-delay:1s}
+.bc-process__step:nth-child(4){animation-delay:1.5s}
+.bc-process__dot {
+  width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+  background: linear-gradient(135deg, #10B981, #06B6D4);
+  box-shadow: 0 0 8px rgba(16,185,129,.5);
+}
+.bc-process__line { flex: 1; height: 4px; border-radius: 2px; background: rgba(255,255,255,.06); overflow: hidden; }
+.bc-process__fill { height: 100%; border-radius: 2px; background: linear-gradient(90deg, #10B981, #06B6D4); }
+.bc-process__step:nth-child(1) .bc-process__fill { width: 100%; }
+.bc-process__step:nth-child(2) .bc-process__fill { width: 100%; }
+.bc-process__step:nth-child(3) .bc-process__fill { width: 65%; }
+.bc-process__step:nth-child(4) .bc-process__fill { width: 20%; }
+
+/* Cover 5 — Dev / code */
+.bc-code {
+  background: linear-gradient(135deg, #0d0f1a 0%, #0a0a0f 100%);
+  display: flex; flex-direction: column; justify-content: center; gap: 5px;
+  padding: 16px 20px;
+  font-family: var(--font-mono);
+}
+.bc-code__line {
+  display: flex; align-items: center; gap: 6px; font-size: .6rem;
+  animation: bcPulse 3s ease-in-out infinite;
+}
+.bc-code__line:nth-child(1){animation-delay:0s}
+.bc-code__line:nth-child(2){animation-delay:.3s}
+.bc-code__line:nth-child(3){animation-delay:.6s}
+.bc-code__line:nth-child(4){animation-delay:.9s}
+.bc-code__num { color: rgba(255,255,255,.2); min-width: 16px; }
+.bc-code__kw  { color: #7C3AED; }
+.bc-code__fn  { color: #06B6D4; }
+.bc-code__str { color: #10B981; }
+.bc-code__op  { color: rgba(255,255,255,.35); }
+.bc-code__cursor {
+  width: 2px; height: 12px; background: #7C3AED;
+  animation: bcPulse .8s ease-in-out infinite;
+}
+
+/* Cover 6 — Lighthouse rings */
+.bc-lighthouse {
+  background: linear-gradient(135deg, #0a0a14 0%, #10101e 100%);
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  padding: 16px;
+}
+.bc-lh-ring {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+}
+.bc-lh-donut {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: conic-gradient(var(--clr) calc(var(--pct) * 1%), rgba(255,255,255,.07) 0);
+  display: flex; align-items: center; justify-content: center;
+  animation: bcPulse 2.5s ease-in-out infinite;
+}
+.bc-lh-donut::after {
+  content: var(--score);
+  font-family: var(--font-display); font-size: .65rem; font-weight: 700;
+  color: white;
+}
+.bc-lh-ring:nth-child(2) .bc-lh-donut{animation-delay:.4s}
+.bc-lh-ring:nth-child(3) .bc-lh-donut{animation-delay:.8s}
+.bc-lh-ring:nth-child(4) .bc-lh-donut{animation-delay:1.2s}
+.bc-lh-lbl {
+  font-family: var(--font-mono); font-size: .48rem; letter-spacing: .06em;
+  text-transform: uppercase; color: rgba(255,255,255,.35); text-align: center;
+}
+
+/* ── Card body ── */
+.blog-card__body {
+  padding: 1.4rem 1.5rem 1.5rem;
+  display: flex; flex-direction: column; flex: 1; gap: .6rem;
+}
+.blog-card__meta {
+  display: flex; align-items: center; gap: .65rem;
+  font-family: var(--font-mono); font-size: .62rem; color: var(--text-mute); letter-spacing: .04em;
+}
+.blog-card__meta span { display: flex; align-items: center; gap: .3rem; }
+.blog-card__cat {
+  font-family: var(--font-mono); font-size: .62rem; letter-spacing: .08em; text-transform: uppercase;
+  padding: .2rem .65rem; border-radius: 999px;
+  border: 1px solid currentColor;
+}
+.blog-card__cat--perf  { color: #7C3AED; border-color: rgba(124,58,237,.4); background: rgba(124,58,237,.08); }
+.blog-card__cat--seo   { color: #10B981; border-color: rgba(16,185,129,.4);  background: rgba(16,185,129,.08); }
+.blog-card__cat--design{ color: #EC4899; border-color: rgba(236,72,153,.4);  background: rgba(236,72,153,.08); }
+.blog-card__cat--proc  { color: #06B6D4; border-color: rgba(6,182,212,.4);   background: rgba(6,182,212,.08); }
+.blog-card__cat--dev   { color: #F59E0B; border-color: rgba(245,158,11,.4);  background: rgba(245,158,11,.08); }
+
+.blog-card__title {
+  font-family: var(--font-display);
+  font-size: 1.1rem; font-weight: 600;
+  letter-spacing: -.02em; line-height: 1.25;
+  color: var(--text);
+  transition: color .2s;
+}
+.blog-card:hover .blog-card__title { color: #a78bfa; }
+
+.blog-card__excerpt {
+  font-size: .85rem; line-height: 1.6;
+  color: var(--text-dim); flex: 1;
+}
+.blog-card__footer {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-top: .75rem;
+  border-top: 1px solid rgba(255,255,255,.06);
+  font-family: var(--font-mono); font-size: .62rem; color: var(--text-mute);
+}
+.blog-card__read {
+  display: flex; align-items: center; gap: .4rem;
+  color: #a78bfa;
+  font-size: .7rem; font-weight: 500;
+  letter-spacing: .04em;
+  transition: gap .2s;
+}
+.blog-card:hover .blog-card__read { gap: .6rem; }
+
+/* ── Featured card (first, spans 2 cols) ── */
+.blog-card--featured {
+  grid-column: span 2;
+}
+.blog-card--featured .blog-cover { aspect-ratio: 21 / 9; }
+.blog-card--featured .blog-card__title { font-size: 1.4rem; }
+@media (max-width: 980px) { .blog-card--featured { grid-column: span 1; } }
+
+/* ── Newsletter band ── */
+.blog-newsletter {
+  max-width: var(--container);
+  margin: 0 auto 5rem;
+  padding: 0 var(--pad-x);
+}
+.blog-newsletter__inner {
+  background: rgba(124,58,237,.08);
+  border: 1px solid rgba(124,58,237,.2);
+  border-radius: 20px;
+  padding: 2.5rem 2rem;
+  display: flex; align-items: center; gap: 2rem;
+  flex-wrap: wrap;
+}
+.blog-newsletter__text { flex: 1; min-width: 200px; }
+.blog-newsletter__title {
+  font-family: var(--font-display); font-size: 1.3rem; font-weight: 600;
+  letter-spacing: -.02em; margin-bottom: .4rem;
+}
+.blog-newsletter__sub { font-size: .88rem; color: var(--text-dim); }
+.blog-newsletter__form { display: flex; gap: .75rem; flex-wrap: wrap; }
+.blog-newsletter__input {
+  padding: .7rem 1.1rem;
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 10px;
+  color: var(--text);
+  font-family: var(--font-body); font-size: .9rem;
+  outline: none; min-width: 220px;
+  transition: border-color .2s;
+}
+.blog-newsletter__input:focus { border-color: rgba(124,58,237,.5); }
+.blog-newsletter__input::placeholder { color: var(--text-mute); }
+.blog-newsletter__btn {
+  padding: .7rem 1.5rem;
+  background: linear-gradient(135deg, #7C3AED, #06B6D4);
+  border: none; border-radius: 10px;
+  color: white; font-weight: 600; font-size: .9rem;
+  cursor: pointer; transition: opacity .2s, transform .2s;
+  white-space: nowrap;
+}
+.blog-newsletter__btn:hover { opacity: .85; transform: translateY(-1px); }
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Aller au contenu</a>
+<div class="cursor" aria-hidden="true"><div class="cursor__dot"></div><div class="cursor__ring"></div></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><span></span></div>
+
+<header class="nav" id="nav">
+  <a href="index.html" class="nav__logo"><img src="logo/logo_desbryx_sans_texte.png" alt="DEVBYYAS" class="nav__logo-img"></a>
+  <nav class="nav__links">
+    <a href="index.html#services">Services</a>
+    <a href="index.html#portfolio">Projets</a>
+    <a href="index.html#process">Process</a>
+    <a href="index.html#pricing">Tarifs</a>
+    <a href="blog.html" aria-current="page">Blog</a>
+    <a href="index.html#faq">FAQ</a>
+  </nav>
+  <a href="index.html#contact" class="nav__cta"><span>Discuter</span><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 11L11 3M11 3H5M11 3V9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <button class="nav__burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="blog-hero" data-reveal>
+    <span class="blog-hero__eyebrow">Blog &amp; Ressources</span>
+    <h1 class="blog-hero__title">Conseils, Tutoriels &amp; Coulisses.</h1>
+    <p class="blog-hero__sub">On partage ce qu'on apprend — performance, design, SEO, process. Tout ce qui rend un site meilleur.</p>
+  </section>
+
+  <!-- Filters -->
+  <div class="blog-filters">
+    <button class="blog-filter is-active">Tout</button>
+    <button class="blog-filter">Performance</button>
+    <button class="blog-filter">SEO</button>
+    <button class="blog-filter">Design</button>
+    <button class="blog-filter">Process</button>
+    <button class="blog-filter">Dev</button>
+  </div>
+
+  <!-- Articles -->
+  <div class="blog-grid">
+
+    <!-- Article 1 — Featured -->
+    <a href="blog/vitesse-site.html" class="blog-card blog-card--featured" data-reveal>
+      <div class="blog-cover">
+        <div class="bc-speed">
+          <div class="bc-speed__blob"></div>
+          <div class="bc-speed__blob"></div>
+          <div class="bc-speed__arc"></div>
+          <div class="bc-speed__val">99 / 100</div>
+        </div>
+      </div>
+      <div class="blog-card__body">
+        <div class="blog-card__meta">
+          <span class="blog-card__cat blog-card__cat--perf">Performance</span>
+          <span>14 Jan 2026</span>
+          <span>· 8 min</span>
+        </div>
+        <h2 class="blog-card__title">Les 5 erreurs qui coulent la vitesse de votre site (et comment les corriger)</h2>
+        <p class="blog-card__excerpt">Images non compressées, JavaScript bloquant, polices mal chargées, pas de cache, render-blocking CSS... On décortique les 5 coupables les plus fréquents et on donne les correctifs exacts pour atteindre Lighthouse 95+.</p>
+        <div class="blog-card__footer">
+          <span>Yassine D. · DEVBYYAS</span>
+          <span class="blog-card__read">Lire l'article →</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Article 2 -->
+    <a href="blog/seo-2026.html" class="blog-card" data-reveal>
+      <div class="blog-cover">
+        <div class="bc-seo">
+          <span class="bc-seo__label">Top 3 ✓</span>
+          <div class="bc-seo__row"><span class="bc-seo__rank">#1</span><div class="bc-seo__bar-wrap"><div class="bc-seo__bar"></div></div></div>
+          <div class="bc-seo__row"><span class="bc-seo__rank">#2</span><div class="bc-seo__bar-wrap"><div class="bc-seo__bar"></div></div></div>
+          <div class="bc-seo__row"><span class="bc-seo__rank">#3</span><div class="bc-seo__bar-wrap"><div class="bc-seo__bar"></div></div></div>
+        </div>
+      </div>
+      <div class="blog-card__body">
+        <div class="blog-card__meta">
+          <span class="blog-card__cat blog-card__cat--seo">SEO</span>
+          <span>22 Jan 2026</span>
+          <span>· 6 min</span>
+        </div>
+        <h2 class="blog-card__title">SEO en 2026 : ce qui compte vraiment (et ce qui est mort)</h2>
+        <p class="blog-card__excerpt">Core Web Vitals, E-E-A-T, SGE... Le paysage SEO a changé. Ce guide trie le signal du bruit pour savoir où concentrer ses efforts.</p>
+        <div class="blog-card__footer">
+          <span>22 Jan 2026</span>
+          <span class="blog-card__read">Lire →</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Article 3 -->
+    <a href="blog/custom-vs-template.html" class="blog-card" data-reveal>
+      <div class="blog-cover">
+        <div class="bc-design">
+          <div class="bc-design__grid">
+            <div class="bc-design__cell"></div><div class="bc-design__cell"></div><div class="bc-design__cell"></div>
+            <div class="bc-design__cell"></div><div class="bc-design__cell"></div><div class="bc-design__cell"></div>
+            <div class="bc-design__cell"></div><div class="bc-design__cell"></div><div class="bc-design__cell"></div>
+          </div>
+        </div>
+      </div>
+      <div class="blog-card__body">
+        <div class="blog-card__meta">
+          <span class="blog-card__cat blog-card__cat--design">Design</span>
+          <span>5 Fév 2026</span>
+          <span>· 5 min</span>
+        </div>
+        <h2 class="blog-card__title">Custom vs Template : pourquoi votre site mérite mieux que WordPress</h2>
+        <p class="blog-card__excerpt">On compare objectivement les deux approches — performance, design, maintenabilité, coût total. La réponse n'est pas toujours celle qu'on croit.</p>
+        <div class="blog-card__footer">
+          <span>5 Fév 2026</span>
+          <span class="blog-card__read">Lire →</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Article 4 -->
+    <a href="blog/livraison-7-jours.html" class="blog-card" data-reveal>
+      <div class="blog-cover">
+        <div class="bc-process">
+          <div class="bc-process__step"><div class="bc-process__dot"></div><div class="bc-process__line"><div class="bc-process__fill"></div></div></div>
+          <div class="bc-process__step"><div class="bc-process__dot"></div><div class="bc-process__line"><div class="bc-process__fill"></div></div></div>
+          <div class="bc-process__step"><div class="bc-process__dot"></div><div class="bc-process__line"><div class="bc-process__fill"></div></div></div>
+          <div class="bc-process__step"><div class="bc-process__dot"></div><div class="bc-process__line"><div class="bc-process__fill"></div></div></div>
+        </div>
+      </div>
+      <div class="blog-card__body">
+        <div class="blog-card__meta">
+          <span class="blog-card__cat blog-card__cat--proc">Process</span>
+          <span>18 Fév 2026</span>
+          <span>· 4 min</span>
+        </div>
+        <h2 class="blog-card__title">Comment on livre un site complet en 7 jours (sans rogner sur la qualité)</h2>
+        <p class="blog-card__excerpt">Brief, wireframe, design, dev, SEO, mise en ligne. On ouvre le capot et explique notre process semaine par semaine.</p>
+        <div class="blog-card__footer">
+          <span>18 Fév 2026</span>
+          <span class="blog-card__read">Lire →</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Article 5 -->
+    <a href="blog/gsap-vs-css.html" class="blog-card" data-reveal>
+      <div class="blog-cover">
+        <div class="bc-code">
+          <div class="bc-code__line"><span class="bc-code__num">1</span><span class="bc-code__kw">gsap</span><span class="bc-code__op">.</span><span class="bc-code__fn">to</span><span class="bc-code__op">(</span><span class="bc-code__str">".hero"</span><span class="bc-code__op">, {</span></div>
+          <div class="bc-code__line"><span class="bc-code__num">2</span><span class="bc-code__op">&nbsp;&nbsp;</span><span class="bc-code__fn">y</span><span class="bc-code__op">: </span><span class="bc-code__str">-30</span><span class="bc-code__op">,</span></div>
+          <div class="bc-code__line"><span class="bc-code__num">3</span><span class="bc-code__op">&nbsp;&nbsp;</span><span class="bc-code__fn">duration</span><span class="bc-code__op">: </span><span class="bc-code__str">1.2</span><span class="bc-code__op">,</span></div>
+          <div class="bc-code__line"><span class="bc-code__num">4</span><span class="bc-code__op">&nbsp;&nbsp;</span><span class="bc-code__fn">ease</span><span class="bc-code__op">: </span><span class="bc-code__str">"power3.out"</span><span class="bc-code__cursor"></span></div>
+        </div>
+      </div>
+      <div class="blog-card__body">
+        <div class="blog-card__meta">
+          <span class="blog-card__cat blog-card__cat--dev">Dev</span>
+          <span>2 Mar 2026</span>
+          <span>· 10 min</span>
+        </div>
+        <h2 class="blog-card__title">GSAP vs CSS Animations : le guide complet pour choisir</h2>
+        <p class="blog-card__excerpt">Performance, compatibilité, contrôle, taille bundle... On benchmark les deux sur des cas réels et on donne une règle de décision simple.</p>
+        <div class="blog-card__footer">
+          <span>2 Mar 2026</span>
+          <span class="blog-card__read">Lire →</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Article 6 -->
+    <a href="blog/lighthouse-checklist.html" class="blog-card" data-reveal>
+      <div class="blog-cover">
+        <div class="bc-lighthouse">
+          <div class="bc-lh-ring">
+            <div class="bc-lh-donut" style="--clr:#7C3AED;--pct:99;--score:'99'"></div>
+            <span class="bc-lh-lbl">Perf.</span>
+          </div>
+          <div class="bc-lh-ring">
+            <div class="bc-lh-donut" style="--clr:#10B981;--pct:100;--score:'100'"></div>
+            <span class="bc-lh-lbl">SEO</span>
+          </div>
+          <div class="bc-lh-ring">
+            <div class="bc-lh-donut" style="--clr:#EC4899;--pct:97;--score:'97'"></div>
+            <span class="bc-lh-lbl">A11y</span>
+          </div>
+          <div class="bc-lh-ring">
+            <div class="bc-lh-donut" style="--clr:#F59E0B;--pct:100;--score:'100'"></div>
+            <span class="bc-lh-lbl">BP</span>
+          </div>
+        </div>
+      </div>
+      <div class="blog-card__body">
+        <div class="blog-card__meta">
+          <span class="blog-card__cat blog-card__cat--perf">Performance</span>
+          <span>15 Mar 2026</span>
+          <span>· 7 min</span>
+        </div>
+        <h2 class="blog-card__title">Lighthouse 99+ : notre checklist complète en 18 points</h2>
+        <p class="blog-card__excerpt">Images WebP, lazy-load, font-display, preconnect, defer, CSP headers... Toutes les optimisations qu'on applique systématiquement pour frôler le score parfait.</p>
+        <div class="blog-card__footer">
+          <span>15 Mar 2026</span>
+          <span class="blog-card__read">Lire →</span>
+        </div>
+      </div>
+    </a>
+
+  </div>
+
+  <!-- Newsletter -->
+  <div class="blog-newsletter" data-reveal>
+    <div class="blog-newsletter__inner">
+      <div class="blog-newsletter__text">
+        <div class="blog-newsletter__title">Un article par semaine, pas de spam.</div>
+        <p class="blog-newsletter__sub">Performance, design, SEO — les vrais conseils directement dans ta boîte.</p>
+      </div>
+      <form class="blog-newsletter__form" onsubmit="return false">
+        <input class="blog-newsletter__input" type="email" placeholder="ton@email.com" />
+        <button class="blog-newsletter__btn" type="submit">S'abonner →</button>
+      </form>
+    </div>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <div class="footer__top">
+    <a href="index.html" class="footer__logo"><img src="logo/logo_desbryx_sans_texte.png" alt="DEVBYYAS" class="nav__logo-img"></a>
+    <nav class="footer__nav">
+      <a href="index.html#services">Services</a>
+      <a href="index.html#portfolio">Projets</a>
+      <a href="index.html#process">Process</a>
+      <a href="index.html#pricing">Tarifs</a>
+      <a href="blog.html">Blog</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <ul class="footer__socials"><li><a href="#">Instagram</a></li><li><a href="#">X</a></li><li><a href="#">LinkedIn</a></li><li><a href="#">GitHub</a></li></ul>
+  </div>
+  <div class="footer__bottom"><span>© 2026 DEVBYYAS — Tous droits réservés.</span><span class="footer__egg">Site conçu et codé à la main.</span></div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.0.42/dist/lenis.min.js" defer></script>
+<script src="script.js" defer></script>
+
+<script>
+/* Filter tabs — visual only */
+document.querySelectorAll('.blog-filter').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.blog-filter').forEach(b => b.classList.remove('is-active'));
+    btn.classList.add('is-active');
+  });
+});
+</script>
+
+</body>
+</html>
