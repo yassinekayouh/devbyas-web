@@ -1,0 +1,734 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="google" content="notranslate" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#0A0A0F" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%237C3AED'/%3E%3Cstop offset='50%25' stop-color='%23EC4899'/%3E%3Cstop offset='100%25' stop-color='%2306B6D4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%230A0A0F'/%3E%3Cpath d='M10 10l-4 6 4 6M22 10l4 6-4 6M19 8l-6 16' stroke='url(%23g)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+<title>À propos — dby</title>
+<meta name="description" content="dby, c'est un studio de création web indépendant. On conçoit et code des sites qui marquent les esprits." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://api.fontshare.com" />
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<style>
+/* ══════════════════════════════════════
+   ABOUT PAGE — dby — Hyper-designed
+══════════════════════════════════════ */
+
+@keyframes aboutGlow {
+  0%,100% { opacity:.55; transform:translateX(-50%) scale(1); }
+  50% { opacity:.9; transform:translateX(-50%) scale(1.12); }
+}
+@keyframes aboutDotGrid {
+  0%   { background-position: 0 0; }
+  100% { background-position: 32px 32px; }
+}
+
+/* ── Hero (2-col split) ── */
+.about-hero {
+  padding: 7rem var(--pad-x) 5rem;
+  max-width: var(--container);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 5rem;
+  align-items: center;
+  position: relative;
+}
+@media (max-width: 900px) {
+  .about-hero { grid-template-columns: 1fr; gap: 3rem; padding-top: 5rem; }
+}
+.about-hero__glow {
+  position: absolute;
+  width: 800px; height: 600px;
+  background: radial-gradient(ellipse, rgba(124,58,237,.13), transparent 68%);
+  top: -60px; left: 50%; transform: translateX(-50%);
+  pointer-events: none;
+  animation: aboutGlow 9s ease-in-out infinite;
+}
+.about-hero__dots {
+  position: absolute; inset: 0;
+  background-image: radial-gradient(rgba(255,255,255,.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse 70% 80% at 50% 40%, black 10%, transparent 75%);
+  pointer-events: none;
+}
+.about-hero__eyebrow {
+  display: inline-flex; align-items: center; gap: .65rem;
+  font-family: var(--font-mono); font-size: .68rem; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--accent);
+  margin-bottom: 1.8rem;
+}
+.about-hero__eyebrow::before {
+  content: '';
+  width: 28px; height: 1px; background: var(--accent); flex-shrink: 0;
+}
+.about-hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(3.2rem, 7.5vw, 6rem);
+  font-weight: 700; letter-spacing: -.045em; line-height: .98;
+  margin-bottom: 1.8rem;
+}
+.about-hero__title .grad {
+  background: linear-gradient(135deg, #fff 25%, #a78bfa 55%, #06B6D4 90%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.about-hero__sub {
+  font-size: 1.05rem; line-height: 1.78; color: var(--text-dim);
+  max-width: 490px; margin-bottom: 2.5rem;
+}
+.about-hero__badges {
+  display: flex; flex-wrap: wrap; gap: .55rem;
+}
+.about-hero__badge {
+  display: inline-flex; align-items: center; gap: .45rem;
+  font-family: var(--font-mono); font-size: .66rem; letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: .38rem 1rem; border-radius: 999px;
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.09);
+  color: rgba(255,255,255,.5);
+}
+.about-hero__badge .live-dot {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: #10B981; box-shadow: 0 0 7px #10B981; flex-shrink: 0;
+}
+
+/* ── Code card ── */
+.about-code-card {
+  background: rgba(10,10,15,.7);
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 20px; overflow: hidden;
+  font-family: var(--font-mono);
+  backdrop-filter: blur(20px);
+  position: relative;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,.04),
+    0 40px 80px -20px rgba(0,0,0,.7),
+    0 0 60px -20px rgba(124,58,237,.15);
+}
+.about-code-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(150deg, rgba(124,58,237,.07) 0%, transparent 55%);
+  pointer-events: none;
+}
+.code-bar {
+  display: flex; align-items: center; gap: .5rem;
+  padding: .85rem 1.2rem;
+  border-bottom: 1px solid rgba(255,255,255,.06);
+  background: rgba(0,0,0,.3);
+}
+.code-bar__dot { width: 10px; height: 10px; border-radius: 50%; }
+.code-bar__dot:nth-child(1) { background: #FF5F57; }
+.code-bar__dot:nth-child(2) { background: #FEBC2E; }
+.code-bar__dot:nth-child(3) { background: #28C840; }
+.code-bar__file {
+  font-size: .62rem; letter-spacing: .08em; color: rgba(255,255,255,.25);
+  margin-left: auto;
+}
+.code-body {
+  padding: 1.6rem 1.8rem 2rem;
+  font-size: .76rem; line-height: 2.05;
+}
+.c-kw   { color: #a78bfa; }
+.c-var  { color: #67E8F9; }
+.c-str  { color: #86EFAC; }
+.c-num  { color: #FCA5A5; }
+.c-key  { color: rgba(255,255,255,.72); }
+.c-cmt  { color: rgba(255,255,255,.28); font-style: italic; }
+.c-in   { padding-left: 1.6rem; display: block; }
+.code-result {
+  display: flex; align-items: center; gap: .6rem;
+  margin-top: .8rem; padding: .75rem 1rem;
+  border-radius: 10px;
+  background: rgba(16,185,129,.07);
+  border: 1px solid rgba(16,185,129,.2);
+  color: #34D399; font-size: .7rem; letter-spacing: .04em;
+}
+.code-result::before { content: '✓'; font-weight: 700; }
+
+/* ── Stats strip ── */
+.about-stats-strip {
+  max-width: var(--container);
+  margin: 0 auto 6.5rem;
+  padding: 0 var(--pad-x);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+@media (max-width: 720px) { .about-stats-strip { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 380px) { .about-stats-strip { grid-template-columns: 1fr; } }
+.about-stat {
+  background: rgba(255,255,255,.03);
+  border: 1px solid rgba(255,255,255,.07);
+  border-radius: 20px; padding: 1.8rem 1.5rem;
+  position: relative; overflow: hidden;
+  transition: transform .3s var(--ease), border-color .3s;
+}
+.about-stat::after {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+}
+.about-stat:nth-child(1)::after { background: linear-gradient(90deg,#7C3AED,#a78bfa); }
+.about-stat:nth-child(2)::after { background: linear-gradient(90deg,#06B6D4,#22D3EE); }
+.about-stat:nth-child(3)::after { background: linear-gradient(90deg,#EC4899,#F97316); }
+.about-stat:nth-child(4)::after { background: linear-gradient(90deg,#10B981,#06B6D4); }
+.about-stat:nth-child(1):hover { border-color: rgba(124,58,237,.35); transform: translateY(-4px); }
+.about-stat:nth-child(2):hover { border-color: rgba(6,182,212,.35);  transform: translateY(-4px); }
+.about-stat:nth-child(3):hover { border-color: rgba(236,72,153,.35); transform: translateY(-4px); }
+.about-stat:nth-child(4):hover { border-color: rgba(16,185,129,.35); transform: translateY(-4px); }
+.about-stat__val {
+  font-family: var(--font-display);
+  font-size: 3.2rem; font-weight: 700; letter-spacing: -.05em; line-height: 1;
+  margin-bottom: .4rem;
+}
+.about-stat:nth-child(1) .about-stat__val { background:linear-gradient(135deg,#7C3AED,#a78bfa); -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text; }
+.about-stat:nth-child(2) .about-stat__val { background:linear-gradient(135deg,#06B6D4,#22D3EE); -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text; }
+.about-stat:nth-child(3) .about-stat__val { background:linear-gradient(135deg,#EC4899,#F97316); -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text; }
+.about-stat:nth-child(4) .about-stat__val { background:linear-gradient(135deg,#10B981,#06B6D4); -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text; }
+.about-stat__label { font-size: .8rem; color: var(--text-mute); line-height: 1.45; }
+
+/* ── Manifesto ── */
+.about-manifesto {
+  max-width: 920px;
+  margin: 0 auto 6.5rem;
+  padding: 4.5rem var(--pad-x) 5rem;
+  text-align: center; position: relative;
+}
+.about-manifesto__bg {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  font-size: 18rem; line-height: 1;
+  font-family: var(--font-display); font-weight: 700;
+  color: rgba(124,58,237,.05);
+  pointer-events: none; user-select: none; white-space: nowrap;
+}
+.about-manifesto__line {
+  width: 56px; height: 2px; margin: 0 auto 2.5rem;
+  background: linear-gradient(90deg, transparent, #7C3AED, transparent);
+}
+.about-manifesto__quote {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 4.2vw, 3rem);
+  font-weight: 600; letter-spacing: -.035em; line-height: 1.32;
+  color: rgba(255,255,255,.88); margin-bottom: 1.8rem; position: relative;
+}
+.about-manifesto__quote em {
+  font-style: normal;
+  background: linear-gradient(135deg,#a78bfa,#06B6D4);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.about-manifesto__sig {
+  font-family: var(--font-mono); font-size: .68rem; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--text-mute);
+}
+
+/* ── Timeline ── */
+.about-timeline {
+  max-width: var(--container);
+  margin: 0 auto 6.5rem;
+  padding: 0 var(--pad-x);
+}
+.section-head { margin-bottom: 3.5rem; }
+.section-eyebrow {
+  font-family: var(--font-mono); font-size: .68rem; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--accent);
+  display: inline-flex; align-items: center; gap: .6rem;
+  margin-bottom: .85rem;
+}
+.section-eyebrow::before { content:''; width:20px; height:1px; background:var(--accent); }
+.section-title {
+  font-family: var(--font-display); font-size: clamp(2rem, 4.5vw, 3.2rem);
+  font-weight: 700; letter-spacing: -.04em;
+}
+.tl-items {
+  display: flex; flex-direction: column;
+  position: relative;
+}
+.tl-items::before {
+  content: '';
+  position: absolute; left: 5.4rem; top: 0; bottom: 0; width: 1px;
+  background: linear-gradient(to bottom, transparent, rgba(124,58,237,.4) 8%, rgba(124,58,237,.3) 92%, transparent);
+}
+@media (max-width: 600px) { .tl-items::before { left: 3rem; } }
+.tl-item {
+  display: grid; grid-template-columns: 5.4rem 1fr;
+  gap: 2.2rem; padding-bottom: 3.2rem; position: relative;
+}
+@media (max-width: 600px) { .tl-item { grid-template-columns: 3rem 1fr; gap: 1.2rem; } }
+.tl-item__year {
+  font-family: var(--font-mono); font-size: .72rem; letter-spacing: .06em;
+  color: var(--text-mute); text-align: right; padding-top: .15rem;
+  position: relative;
+}
+.tl-item__year::after {
+  content: '';
+  position: absolute; right: -1.6rem; top: .35rem;
+  width: 9px; height: 9px; border-radius: 50%;
+  background: #7C3AED;
+  box-shadow: 0 0 14px rgba(124,58,237,.8), 0 0 28px rgba(124,58,237,.3);
+  border: 2px solid #0A0A0F;
+}
+@media (max-width: 600px) { .tl-item__year::after { right: -.9rem; } }
+.tl-item__body { padding-left: 1.2rem; }
+.tl-item__title {
+  font-family: var(--font-display); font-size: 1.12rem; font-weight: 600;
+  letter-spacing: -.025em; margin-bottom: .5rem; color: #fff;
+}
+.tl-item__desc {
+  font-size: .88rem; line-height: 1.73; color: var(--text-dim); margin-bottom: .8rem;
+}
+.tl-tag {
+  display: inline-block;
+  font-family: var(--font-mono); font-size: .6rem; letter-spacing: .1em;
+  text-transform: uppercase; padding: .28rem .8rem; border-radius: 999px;
+  background: rgba(124,58,237,.1); border: 1px solid rgba(124,58,237,.22); color: #a78bfa;
+}
+
+/* ── Values grid ── */
+.about-values {
+  max-width: var(--container);
+  margin: 0 auto 6.5rem;
+  padding: 0 var(--pad-x);
+}
+.values-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem;
+}
+@media (max-width: 860px) { .values-grid { grid-template-columns: repeat(2,1fr); } }
+@media (max-width: 520px) { .values-grid { grid-template-columns: 1fr; } }
+.value-card {
+  background: rgba(255,255,255,.03);
+  border: 1px solid rgba(255,255,255,.07);
+  border-radius: 22px; padding: 2.2rem 1.8rem 2rem;
+  position: relative; overflow: hidden;
+  transition: transform .3s var(--ease), border-color .3s;
+}
+.value-card:nth-child(1) { --vc:rgba(124,58,237,.35); --va:#7C3AED; }
+.value-card:nth-child(2) { --vc:rgba(6,182,212,.35);  --va:#06B6D4; }
+.value-card:nth-child(3) { --vc:rgba(236,72,153,.35); --va:#EC4899; }
+.value-card:nth-child(4) { --vc:rgba(249,115,22,.35); --va:#F97316; }
+.value-card:nth-child(5) { --vc:rgba(16,185,129,.35); --va:#10B981; }
+.value-card:nth-child(6) { --vc:rgba(167,139,250,.35);--va:#a78bfa; }
+.value-card:hover { border-color: var(--vc); transform: translateY(-5px); }
+.value-card__num {
+  position: absolute; top: 1.2rem; right: 1.4rem;
+  font-family: var(--font-display); font-size: 4.5rem; font-weight: 700;
+  letter-spacing: -.06em; line-height: 1;
+  color: rgba(255,255,255,.04); user-select: none;
+}
+.value-card__bar {
+  width: 36px; height: 3px; border-radius: 3px;
+  background: var(--va); box-shadow: 0 0 12px var(--va);
+  margin-bottom: 1.4rem;
+}
+.value-card__title {
+  font-family: var(--font-display); font-size: 1.1rem; font-weight: 600;
+  letter-spacing: -.022em; margin-bottom: .6rem; color: #fff;
+}
+.value-card__desc { font-size: .875rem; line-height: 1.75; color: var(--text-dim); }
+
+/* ── Stack section ── */
+.about-stack-section {
+  max-width: var(--container);
+  margin: 0 auto 6.5rem;
+  padding: 0 var(--pad-x);
+}
+.stack-grid {
+  display: grid; grid-template-columns: repeat(2,1fr); gap: 1.25rem;
+}
+@media (max-width: 600px) { .stack-grid { grid-template-columns: 1fr; } }
+.stack-cat {
+  background: rgba(255,255,255,.025);
+  border: 1px solid rgba(255,255,255,.07);
+  border-radius: 18px; padding: 1.6rem;
+  transition: border-color .3s;
+}
+.stack-cat:hover { border-color: rgba(255,255,255,.12); }
+.stack-cat__header {
+  display: flex; align-items: center; gap: .6rem; margin-bottom: 1.1rem;
+}
+.stack-cat__dot {
+  width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0;
+}
+.stack-cat:nth-child(1) .stack-cat__dot { background:#7C3AED; box-shadow:0 0 8px #7C3AED; }
+.stack-cat:nth-child(2) .stack-cat__dot { background:#06B6D4; box-shadow:0 0 8px #06B6D4; }
+.stack-cat:nth-child(3) .stack-cat__dot { background:#EC4899; box-shadow:0 0 8px #EC4899; }
+.stack-cat:nth-child(4) .stack-cat__dot { background:#F97316; box-shadow:0 0 8px #F97316; }
+.stack-cat__label {
+  font-family: var(--font-mono); font-size: .62rem; letter-spacing: .11em;
+  text-transform: uppercase; color: var(--text-mute);
+}
+.stack-chips { display: flex; flex-wrap: wrap; gap: .45rem; }
+.stack-chip {
+  font-family: var(--font-mono); font-size: .7rem; letter-spacing: .04em;
+  padding: .38rem .9rem; border-radius: 999px;
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.09);
+  color: rgba(255,255,255,.58);
+  transition: background .2s, color .2s, border-color .2s, transform .2s;
+}
+.stack-chip:hover {
+  background: rgba(124,58,237,.14); border-color: rgba(124,58,237,.38);
+  color: #a78bfa; transform: translateY(-2px);
+}
+
+/* ── CTA band ── */
+.about-cta {
+  max-width: var(--container);
+  margin: 0 auto 6rem;
+  padding: 0 var(--pad-x);
+}
+.about-cta__inner {
+  background: linear-gradient(140deg, rgba(124,58,237,.1), rgba(6,182,212,.06));
+  border: 1px solid rgba(124,58,237,.2);
+  border-radius: 28px; padding: 4.5rem 3rem;
+  text-align: center; position: relative; overflow: hidden;
+}
+.about-cta__glow-1, .about-cta__glow-2 {
+  position: absolute; border-radius: 50%; pointer-events: none;
+}
+.about-cta__glow-1 {
+  width: 500px; height: 400px;
+  background: radial-gradient(ellipse, rgba(124,58,237,.18), transparent 65%);
+  top: -180px; left: 20%; transform: translateX(-50%);
+}
+.about-cta__glow-2 {
+  width: 300px; height: 300px;
+  background: radial-gradient(ellipse, rgba(6,182,212,.12), transparent 65%);
+  bottom: -120px; right: 15%;
+}
+.about-cta__avail {
+  display: inline-flex; align-items: center; gap: .55rem;
+  font-family: var(--font-mono); font-size: .66rem; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--accent);
+  margin-bottom: 1.4rem; position: relative;
+}
+.about-cta__title {
+  font-family: var(--font-display); font-size: clamp(2.2rem, 5.5vw, 3.8rem);
+  font-weight: 700; letter-spacing: -.045em; line-height: 1.08;
+  margin-bottom: 1rem; position: relative;
+}
+.about-cta__title .grad {
+  background: linear-gradient(135deg,#a78bfa,#06B6D4);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.about-cta__sub {
+  font-size: .9rem; color: var(--text-dim); margin-bottom: 2.5rem; position: relative;
+}
+.about-cta__actions {
+  display: flex; align-items: center; justify-content: center;
+  gap: 1rem; flex-wrap: wrap; position: relative;
+}
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Aller au contenu</a>
+<div class="cursor" aria-hidden="true"><div class="cursor__dot"></div><div class="cursor__ring"></div></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><span></span></div>
+
+<header class="nav" id="nav">
+  <a href="index.html" class="nav__logo"><img src="logo/logo_desbryx_sans_texte.png" alt="dby" class="nav__logo-img"></a>
+  <nav class="nav__links">
+    <a href="index.html#services">Services</a>
+    <a href="index.html#portfolio">Projets</a>
+    <a href="index.html#process">Process</a>
+    <a href="index.html#pricing">Tarifs</a>
+    <a href="blog.html">Blog</a>
+    <a href="about.html" aria-current="page">À propos</a>
+    <a href="index.html#faq">FAQ</a>
+  </nav>
+  <a href="index.html#contact" class="nav__cta"><span>Discuter</span><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 11L11 3M11 3H5M11 3V9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <button class="nav__burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+</header>
+
+<main id="main">
+
+  <!-- ── Hero ── -->
+  <div class="about-hero">
+    <div class="about-hero__glow" aria-hidden="true"></div>
+    <div class="about-hero__dots" aria-hidden="true"></div>
+
+    <div class="about-hero__left" data-reveal>
+      <span class="about-hero__eyebrow">À propos · dby</span>
+      <h1 class="about-hero__title">On fait des<br>sites <span class="grad">qui</span><br>marquent.</h1>
+      <p class="about-hero__sub">Studio web indépendant fondé en 2022. Pas de templates, pas d'agence, pas de sous-traitance. Du code écrit à la main, pour des sites qui se démarquent vraiment.</p>
+      <div class="about-hero__badges">
+        <span class="about-hero__badge"><span class="live-dot"></span>Disponible — projets 2026</span>
+        <span class="about-hero__badge">📍 France</span>
+        <span class="about-hero__badge">Since 2022</span>
+      </div>
+    </div>
+
+    <div class="about-code-card" data-reveal>
+      <div class="code-bar">
+        <span class="code-bar__dot"></span>
+        <span class="code-bar__dot"></span>
+        <span class="code-bar__dot"></span>
+        <span class="code-bar__file">dby.config.js</span>
+      </div>
+      <div class="code-body">
+        <span><span class="c-kw">const</span> <span class="c-var">dby</span> = {</span>
+        <span class="c-in"><span class="c-key">founded</span>: <span class="c-num">2022</span>,</span>
+        <span class="c-in"><span class="c-key">projects</span>: <span class="c-str">'47+'</span>,</span>
+        <span class="c-in"><span class="c-key">rating</span>: <span class="c-str">'4.9★'</span>,</span>
+        <span class="c-in"><span class="c-key">delivery</span>: <span class="c-str">'4j avg'</span>,</span>
+        <span class="c-in"><span class="c-key">lighthouse</span>: <span class="c-num">98</span>,</span>
+        <span class="c-in"><span class="c-key">templates</span>: <span class="c-num">false</span>,</span>
+        <span class="c-in"><span class="c-cmt">// handcrafted code only</span></span>
+        <span class="c-in"><span class="c-key">passion</span>: <span class="c-num">Infinity</span>,</span>
+        <span>};</span>
+        <div class="code-result">Ready to build something exceptional.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Stats strip ── -->
+  <div class="about-stats-strip">
+    <div class="about-stat" data-reveal>
+      <div class="about-stat__val">47+</div>
+      <div class="about-stat__label">projets livrés depuis 2022</div>
+    </div>
+    <div class="about-stat" data-reveal>
+      <div class="about-stat__val">98</div>
+      <div class="about-stat__label">score Lighthouse moyen</div>
+    </div>
+    <div class="about-stat" data-reveal>
+      <div class="about-stat__val">4.9★</div>
+      <div class="about-stat__label">note moyenne client</div>
+    </div>
+    <div class="about-stat" data-reveal>
+      <div class="about-stat__val">4j</div>
+      <div class="about-stat__label">délai moyen de livraison</div>
+    </div>
+  </div>
+
+  <!-- ── Manifesto ── -->
+  <div class="about-manifesto" data-reveal>
+    <div class="about-manifesto__bg" aria-hidden="true">"</div>
+    <div class="about-manifesto__line"></div>
+    <p class="about-manifesto__quote">Un site web, c'est souvent le premier contact entre toi et ton client. On s'assure que cette première impression est <em>inoubliable.</em></p>
+    <span class="about-manifesto__sig">— Yassine, fondateur dby</span>
+  </div>
+
+  <!-- ── Timeline ── -->
+  <div class="about-timeline">
+    <div class="section-head" data-reveal>
+      <span class="section-eyebrow">Notre histoire</span>
+      <h2 class="section-title">De l'idée à aujourd'hui.</h2>
+    </div>
+    <div class="tl-items">
+
+      <div class="tl-item" data-reveal>
+        <div class="tl-item__year">2022</div>
+        <div class="tl-item__body">
+          <div class="tl-item__title">La naissance de dby</div>
+          <p class="tl-item__desc">Lancement du studio avec une conviction simple : les petites entreprises méritent des sites aussi qualitatifs que les grandes marques. Premier client, premier site livré en 5 jours chrono.</p>
+          <span class="tl-tag">Fondation</span>
+        </div>
+      </div>
+
+      <div class="tl-item" data-reveal>
+        <div class="tl-item__year">2023</div>
+        <div class="tl-item__body">
+          <div class="tl-item__title">La montée en puissance</div>
+          <p class="tl-item__desc">25+ projets livrés, premiers clients internationaux. On affine le process : brief → maquette → code → livraison en 4 jours. Score Lighthouse 95+ devient le standard non négociable.</p>
+          <span class="tl-tag">Croissance</span>
+        </div>
+      </div>
+
+      <div class="tl-item" data-reveal>
+        <div class="tl-item__year">2024</div>
+        <div class="tl-item__body">
+          <div class="tl-item__title">L'artisanat au niveau supérieur</div>
+          <p class="tl-item__desc">Intégration des animations Three.js, GSAP et du scroll cinématique. Les sites dby deviennent reconnaissables : 40+ projets livrés, 0 templates, 100% code maison.</p>
+          <span class="tl-tag">Excellence</span>
+        </div>
+      </div>
+
+      <div class="tl-item" data-reveal>
+        <div class="tl-item__year">2026</div>
+        <div class="tl-item__body">
+          <div class="tl-item__title">Aujourd'hui — 47 projets, disponible</div>
+          <p class="tl-item__desc">47 projets livrés, 4.9★ de satisfaction, délai moyen de 4 jours. Le studio continue de grandir sans jamais sacrifier la qualité pour la quantité.</p>
+          <span class="tl-tag">En cours</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── Values ── -->
+  <div class="about-values">
+    <div class="section-head" data-reveal>
+      <span class="section-eyebrow">Ce qui nous guide</span>
+      <h2 class="section-title">Nos valeurs.</h2>
+    </div>
+    <div class="values-grid">
+
+      <div class="value-card" data-reveal>
+        <span class="value-card__num">01</span>
+        <div class="value-card__bar"></div>
+        <div class="value-card__title">L'artisanat avant tout</div>
+        <p class="value-card__desc">Chaque ligne de code est écrite à la main. Pas de générateurs, pas de page builders. Du vrai travail de développeur, de A à Z.</p>
+      </div>
+
+      <div class="value-card" data-reveal>
+        <span class="value-card__num">02</span>
+        <div class="value-card__bar"></div>
+        <div class="value-card__title">Performance sans compromis</div>
+        <p class="value-card__desc">Lighthouse 95+ n'est pas un objectif, c'est un plancher. Un site lent, c'est un client perdu. On ne l'accepte pas.</p>
+      </div>
+
+      <div class="value-card" data-reveal>
+        <span class="value-card__num">03</span>
+        <div class="value-card__bar"></div>
+        <div class="value-card__title">Design avec intention</div>
+        <p class="value-card__desc">Chaque couleur, chaque espacement, chaque animation a une raison d'être. Le beau doit servir l'utile, pas l'inverse.</p>
+      </div>
+
+      <div class="value-card" data-reveal>
+        <span class="value-card__num">04</span>
+        <div class="value-card__bar"></div>
+        <div class="value-card__title">Transparence totale</div>
+        <p class="value-card__desc">Délais clairs, livrables définis, communication directe. Tu sais où en est ton projet à chaque instant.</p>
+      </div>
+
+      <div class="value-card" data-reveal>
+        <span class="value-card__num">05</span>
+        <div class="value-card__bar"></div>
+        <div class="value-card__title">Orienté résultats</div>
+        <p class="value-card__desc">Un site réussi, c'est un site qui convertit. On ne s'arrête pas à "joli" — on vise les vrais KPIs business.</p>
+      </div>
+
+      <div class="value-card" data-reveal>
+        <span class="value-card__num">06</span>
+        <div class="value-card__bar"></div>
+        <div class="value-card__title">Relation long terme</div>
+        <p class="value-card__desc">La livraison n'est pas une fin. On reste disponible, on fait évoluer, on améliore. Ton succès, c'est notre succès.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── Stack ── -->
+  <div class="about-stack-section" data-reveal>
+    <div class="section-head about-stack__head">
+      <span class="section-eyebrow">Nos outils</span>
+      <h2 class="section-title">Notre stack.</h2>
+    </div>
+    <div class="stack-grid">
+
+      <div class="stack-cat">
+        <div class="stack-cat__header">
+          <span class="stack-cat__dot"></span>
+          <span class="stack-cat__label">Frontend</span>
+        </div>
+        <div class="stack-chips">
+          <span class="stack-chip">HTML5</span>
+          <span class="stack-chip">CSS3</span>
+          <span class="stack-chip">JavaScript</span>
+          <span class="stack-chip">React</span>
+          <span class="stack-chip">Next.js</span>
+          <span class="stack-chip">Astro</span>
+          <span class="stack-chip">Tailwind</span>
+        </div>
+      </div>
+
+      <div class="stack-cat">
+        <div class="stack-cat__header">
+          <span class="stack-cat__dot"></span>
+          <span class="stack-cat__label">Animation & 3D</span>
+        </div>
+        <div class="stack-chips">
+          <span class="stack-chip">GSAP</span>
+          <span class="stack-chip">Three.js</span>
+          <span class="stack-chip">Lenis</span>
+          <span class="stack-chip">Framer Motion</span>
+          <span class="stack-chip">CSS Animations</span>
+        </div>
+      </div>
+
+      <div class="stack-cat">
+        <div class="stack-cat__header">
+          <span class="stack-cat__dot"></span>
+          <span class="stack-cat__label">Backend & Deploy</span>
+        </div>
+        <div class="stack-chips">
+          <span class="stack-chip">Node.js</span>
+          <span class="stack-chip">Vercel</span>
+          <span class="stack-chip">Netlify</span>
+          <span class="stack-chip">Supabase</span>
+          <span class="stack-chip">Stripe</span>
+        </div>
+      </div>
+
+      <div class="stack-cat">
+        <div class="stack-cat__header">
+          <span class="stack-cat__dot"></span>
+          <span class="stack-cat__label">Design & Outils</span>
+        </div>
+        <div class="stack-chips">
+          <span class="stack-chip">Figma</span>
+          <span class="stack-chip">VS Code</span>
+          <span class="stack-chip">Git</span>
+          <span class="stack-chip">Lighthouse</span>
+          <span class="stack-chip">Notion</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── CTA ── -->
+  <div class="about-cta" data-reveal>
+    <div class="about-cta__inner">
+      <div class="about-cta__glow-1" aria-hidden="true"></div>
+      <div class="about-cta__glow-2" aria-hidden="true"></div>
+      <span class="about-cta__avail"><span class="pulse"></span>Disponible maintenant</span>
+      <h2 class="about-cta__title">Prêt à créer quelque chose<br><span class="grad">d'exceptionnel&nbsp;?</span></h2>
+      <p class="about-cta__sub">Brief gratuit · Devis sous 24h · Sans engagement · Livraison garantie</p>
+      <div class="about-cta__actions">
+        <a href="index.html#contact" class="btn btn--primary" data-magnetic>
+          <span class="btn__inner">Lancer mon projet
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </a>
+        <a href="index.html#pricing" class="btn btn--ghost" data-magnetic>
+          <span class="btn__inner">Voir les tarifs</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <div class="footer__top">
+    <a href="index.html" class="footer__logo"><img src="logo/logo_desbryx_sans_texte.png" alt="dby" class="nav__logo-img"></a>
+    <nav class="footer__nav">
+      <a href="index.html#services">Services</a>
+      <a href="index.html#portfolio">Projets</a>
+      <a href="index.html#process">Process</a>
+      <a href="index.html#pricing">Tarifs</a>
+      <a href="blog.html">Blog</a>
+      <a href="about.html">À propos</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <ul class="footer__socials"><li><a href="#">Instagram</a></li><li><a href="#">X</a></li><li><a href="#">LinkedIn</a></li><li><a href="#">GitHub</a></li></ul>
+  </div>
+  <div class="footer__bottom"><span>© 2026 dby — Tous droits réservés.</span><span class="footer__egg">Site conçu et codé à la main.</span></div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.0.42/dist/lenis.min.js" defer></script>
+<script src="script.js" defer></script>
+<script src="i18n.js" defer></script>
+
+</body>
+</html>

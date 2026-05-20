@@ -1,5 +1,5 @@
-/* ============================================================
-   DEVBYYAS — script
+﻿/* ============================================================
+   dby — script
    Three.js scene + GSAP + Lenis + interactions
 ============================================================ */
 
@@ -22,7 +22,7 @@ function ready(cb) {
       cb();
     } else if (waited > 5000) {
       clearInterval(id);
-      console.warn('[devbyyas] libs failed to load — check internet connection');
+      console.warn('[dby] libs failed to load — check internet connection');
     }
   }, 50);
 }
@@ -356,7 +356,7 @@ if (canvas && !reducedMotion && THREE) {
   try {
     scene3D = initThreeScene(canvas);
   } catch (err) {
-    console.warn('[devbyyas] Three.js scene failed — using fallback:', err);
+    console.warn('[dby] Three.js scene failed — using fallback:', err);
     applyCanvasFallback();
   }
 } else if (canvas) {
@@ -379,7 +379,7 @@ if (aboutCanvas && THREE && !reducedMotion) {
   try {
     initAboutScene(aboutCanvas);
   } catch (err) {
-    console.warn('[devbyyas] About 3D failed:', err);
+    console.warn('[dby] About 3D failed:', err);
   }
 }
 
@@ -942,6 +942,10 @@ $$('[data-count]').forEach(el => {
     once: true,
     onEnter: () => animateCounter(el),
   });
+  /* Fire immediately if already visible on load */
+  if (el.getBoundingClientRect().top < window.innerHeight * 0.95) {
+    setTimeout(() => animateCounter(el), 400);
+  }
 });
 
 /* ============================================================
@@ -1009,7 +1013,7 @@ const SERVICES_DATA = {
       { title: 'Handoff', text: "Specs, exports, design tokens prêts pour le dev." },
     ],
     testimonial: {
-      quote: "Yassine a saisi notre univers en un seul appel. Les maquettes ont été validées en interne sans une seule modif majeure.",
+      quote: "L'équipe d'DBY a saisi notre univers en un seul appel. Les maquettes ont été validées en interne sans une seule modif majeure.",
       name: 'Sarah Lambert',
       role: 'Fondatrice — Nova Studio',
       c1: '#7C3AED', c2: '#EC4899',
@@ -1239,7 +1243,7 @@ const PROJECTS_DATA = {
       { title: 'Recette + déploiement', text: "Tests, corrections fines, mise en ligne sur Vercel." },
     ],
     testimonial: {
-      quote: "Le résultat dépasse tout ce que j'imaginais. Les visiteurs restent 3× plus longtemps qu'avant, et on a doublé nos demandes de devis en deux mois. Yassine a saisi l'âme du studio.",
+      quote: "Le résultat dépasse tout ce que j'imaginais. Les visiteurs restent 3× plus longtemps qu'avant, et on a doublé nos demandes de devis en deux mois. L'équipe d'DBY a saisi l'âme du studio.",
       name: 'Sarah Lambert',
       role: 'Fondatrice — Nova Studio',
       c1: '#7C3AED', c2: '#EC4899',
@@ -1364,7 +1368,7 @@ const PROJECTS_DATA = {
       { title: 'Mise en ligne', text: "Netlify, domaine maison-rosa.fr, formulaire qui envoie en direct sur son mail." },
     ],
     testimonial: {
-      quote: "Yassine a compris l'âme de mon métier en un seul appel. Le portfolio est devenu mon meilleur commercial — 11 nouveaux clients en 3 mois.",
+      quote: "L'équipe d'DBY a compris l'âme de mon métier en un seul appel. Le portfolio est devenu mon meilleur commercial — 11 nouveaux clients en 3 mois.",
       name: 'Rosa Martinez',
       role: 'Architecte — Maison Rosa',
       c1: '#F59E0B', c2: '#EC4899',
@@ -1931,7 +1935,7 @@ window.addEventListener('load', () => {
    16. EASTER EGG — console
 ============================================================ */
 console.log(
-  '%c <devbyyas/> ',
+  '%c <dby/> ',
   'background: linear-gradient(90deg, #7C3AED, #06B6D4); color: white; padding: 6px 12px; font-family: monospace; border-radius: 4px; font-size: 14px;'
 );
 console.log('%c Site conçu et codé à la main. yadevweb@gmail.com', 'color: #A1A1AA; font-family: monospace');

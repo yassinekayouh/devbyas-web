@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8" />
@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#0A0A0F" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%237C3AED'/%3E%3Cstop offset='50%25' stop-color='%23EC4899'/%3E%3Cstop offset='100%25' stop-color='%2306B6D4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%230A0A0F'/%3E%3Cpath d='M10 10l-4 6 4 6M22 10l4 6-4 6M19 8l-6 16' stroke='url(%23g)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
-<title>Blog — DEVBYYAS</title>
+<title>Blog — dby</title>
 <meta name="description" content="Conseils, tutoriels et coulisses sur la performance web, le SEO, le design et le process de création." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -148,47 +148,45 @@
 .bc-speed {
   background: linear-gradient(135deg, #0d0d14 0%, #10112a 100%);
   display: flex; align-items: center; justify-content: center;
+  gap: 32px; padding: 20px 28px;
 }
-.bc-speed__blob {
-  position: absolute; border-radius: 50%; filter: blur(18px);
+.bc-speed__score {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  position: relative; flex-shrink: 0;
 }
-.bc-speed__blob:nth-child(1) {
-  width: 120px; height: 120px;
-  background: radial-gradient(circle, rgba(124,58,237,.5), transparent 70%);
-  top: -20px; left: 10%;
-  animation: bcFloat 4s ease-in-out infinite;
+.bc-speed__glow {
+  position: absolute; width: 100px; height: 100px;
+  background: radial-gradient(circle, rgba(124,58,237,.35), transparent 70%);
+  border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  animation: bcPulse 2.5s ease-in-out infinite;
 }
-.bc-speed__blob:nth-child(2) {
-  width: 80px; height: 80px;
-  background: radial-gradient(circle, rgba(6,182,212,.4), transparent 70%);
-  bottom: -10px; right: 10%;
-  animation: bcFloat2 5s ease-in-out infinite;
-}
-.bc-speed__arc {
-  position: relative; z-index: 1;
-  width: 90px; height: 45px;
-  border: 8px solid rgba(255,255,255,.06);
-  border-bottom: none;
-  border-radius: 90px 90px 0 0;
-  overflow: hidden;
-}
-.bc-speed__arc::after {
-  content: '';
-  position: absolute;
-  inset: -8px; bottom: 0;
-  border: 8px solid transparent;
-  border-top-color: #7C3AED;
-  border-left-color: #EC4899;
-  border-radius: 90px 90px 0 0;
-  animation: bcRotate 3s linear infinite;
-}
-.bc-speed__val {
-  position: absolute; z-index: 2;
-  font-family: var(--font-display); font-size: 2rem; font-weight: 700;
-  background: linear-gradient(90deg, #7C3AED, #06B6D4);
+.bc-speed__num {
+  font-family: var(--font-display); font-size: 3.8rem; font-weight: 700; line-height: 1;
+  background: linear-gradient(135deg, #a78bfa, #06B6D4);
   -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-  bottom: 10px; left: 50%; transform: translateX(-50%);
-  white-space: nowrap;
+  position: relative; z-index: 1;
+  animation: bcPulse 2.5s ease-in-out infinite;
+}
+.bc-speed__sub {
+  font-family: var(--font-mono); font-size: .5rem; letter-spacing: .15em;
+  text-transform: uppercase; color: rgba(255,255,255,.25); position: relative; z-index: 1;
+}
+.bc-speed__metrics {
+  display: flex; flex-direction: column; gap: 7px; flex: 1; max-width: 200px;
+}
+.bc-speed__metric {
+  display: flex; flex-direction: column; gap: 3px;
+}
+.bc-speed__metric-top {
+  display: flex; justify-content: space-between;
+  font-family: var(--font-mono); font-size: .5rem; letter-spacing: .07em;
+  color: rgba(255,255,255,.28);
+}
+.bc-speed__track {
+  height: 4px; background: rgba(255,255,255,.07); border-radius: 2px; overflow: hidden;
+}
+.bc-speed__fill {
+  height: 100%; border-radius: 2px; animation: bcPulse 3s ease-in-out infinite;
 }
 
 /* Cover 2 — SEO / search */
@@ -341,6 +339,166 @@
 .blog-card__cat--design{ color: #EC4899; border-color: rgba(236,72,153,.4);  background: rgba(236,72,153,.08); }
 .blog-card__cat--proc  { color: #06B6D4; border-color: rgba(6,182,212,.4);   background: rgba(6,182,212,.08); }
 .blog-card__cat--dev   { color: #F59E0B; border-color: rgba(245,158,11,.4);  background: rgba(245,158,11,.08); }
+.blog-card__cat--ux    { color: #F97316; border-color: rgba(249,115,22,.4);  background: rgba(249,115,22,.08); }
+
+/* Cover 7 — UX / scan patterns */
+.bc-ux {
+  background: linear-gradient(135deg, #110a03 0%, #0e0b08 100%);
+  display: flex; align-items: center; justify-content: center;
+  padding: 0;
+}
+.bc-ux svg { width: 100%; height: 100%; }
+
+/* Cover 8 — UX / CTA invisible */
+.bc-ux-cta {
+  background: linear-gradient(135deg, #0d0d14 0%, #120a18 100%);
+  display: flex; align-items: center; justify-content: center; gap: 12px; padding: 14px 20px;
+}
+.bc-ctac-panel {
+  flex: 1; border-radius: 10px; padding: 10px 12px;
+  display: flex; flex-direction: column; align-items: center; gap: 7px;
+}
+.bc-ctac-panel--bad { background: rgba(255,255,255,.025); border: 1px solid rgba(255,255,255,.06); }
+.bc-ctac-panel--good { background: rgba(249,115,22,.06); border: 1px solid rgba(249,115,22,.2); }
+.bc-ctac-label { font-family: var(--font-mono); font-size: .47rem; letter-spacing: .1em; text-transform: uppercase; }
+.bc-ctac-panel--bad .bc-ctac-label { color: rgba(255,255,255,.22); }
+.bc-ctac-panel--good .bc-ctac-label { color: #F97316; }
+.bc-ctac-btn {
+  padding: .35rem .8rem; border-radius: 5px; font-family: var(--font-mono); font-size: .52rem; letter-spacing: .03em; text-align: center;
+}
+.bc-ctac-btn--bad { background: rgba(255,255,255,.05); color: rgba(255,255,255,.2); border: 1px solid rgba(255,255,255,.07); }
+.bc-ctac-btn--good { background: linear-gradient(135deg, #F97316, #FBBF24); color: #0d0d14; font-weight: 700; box-shadow: 0 0 14px rgba(249,115,22,.45); animation: bcPulse 2s ease-in-out infinite; }
+.bc-ctac-rate { font-family: var(--font-mono); font-size: .65rem; font-weight: 700; }
+.bc-ctac-rate--bad { color: rgba(239,68,68,.55); }
+.bc-ctac-rate--good { color: #10B981; animation: bcPulse 2s ease-in-out infinite; }
+.bc-ctac-sep { font-size: .85rem; color: rgba(255,255,255,.16); flex-shrink: 0; }
+
+/* Cover 9 — UX / 50ms première impression */
+.bc-ux-first {
+  background: linear-gradient(135deg, #0d0d14 0%, #0a0f1a 100%);
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 14px; padding: 16px;
+}
+.bc-fst-hero { display: flex; align-items: baseline; gap: 3px; position: relative; }
+.bc-fst-hero::before {
+  content: ''; position: absolute; width: 110px; height: 110px;
+  background: radial-gradient(circle, rgba(249,115,22,.2), transparent 70%);
+  border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  animation: bcPulse 2.2s ease-in-out infinite;
+}
+.bc-fst-num {
+  font-family: var(--font-display); font-size: 3.6rem; font-weight: 700; line-height: 1;
+  background: linear-gradient(135deg, #F97316, #FBBF24);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  position: relative; z-index: 1; animation: bcPulse 2.2s ease-in-out infinite;
+}
+.bc-fst-unit { font-family: var(--font-mono); font-size: .7rem; color: rgba(255,255,255,.3); position: relative; z-index: 1; }
+.bc-fst-timeline { display: flex; align-items: center; width: 100%; max-width: 260px; }
+.bc-fst-stop { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.bc-fst-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.bc-fst-stop:nth-child(1) .bc-fst-dot { background: #F97316; box-shadow: 0 0 8px rgba(249,115,22,.6); animation: bcPulse 2s ease-in-out infinite; }
+.bc-fst-stop:nth-child(3) .bc-fst-dot { background: rgba(255,255,255,.22); animation: bcPulse 2s ease-in-out infinite; animation-delay: .4s; }
+.bc-fst-stop:nth-child(5) .bc-fst-dot { background: rgba(255,255,255,.14); animation: bcPulse 2s ease-in-out infinite; animation-delay: .8s; }
+.bc-fst-stop:nth-child(7) .bc-fst-dot { background: rgba(239,68,68,.45); animation: bcPulse 2s ease-in-out infinite; animation-delay: 1.2s; }
+.bc-fst-bar { flex: 1; height: 1px; background: rgba(255,255,255,.1); }
+.bc-fst-time { font-family: var(--font-mono); font-size: .44rem; letter-spacing: .04em; color: rgba(255,255,255,.2); }
+.bc-fst-stop:nth-child(1) .bc-fst-time { color: rgba(249,115,22,.8); }
+.bc-fst-stop:nth-child(7) .bc-fst-time { color: rgba(239,68,68,.5); }
+.bc-fst-desc { font-family: var(--font-mono); font-size: .39rem; letter-spacing: .03em; color: rgba(255,255,255,.2); text-align: center; line-height: 1.3; max-width: 38px; }
+.bc-fst-stop:nth-child(1) .bc-fst-desc { color: rgba(249,115,22,.65); }
+.bc-fst-stop:nth-child(7) .bc-fst-desc { color: rgba(239,68,68,.45); }
+
+/* Cover 11 — Design / Typographie */
+.bc-typo {
+  background: linear-gradient(135deg, #0f0a1a 0%, #130a14 100%);
+  display: flex; flex-direction: column; justify-content: center; gap: 4px;
+  padding: 16px 20px;
+}
+.bc-typo__level {
+  display: flex; align-items: baseline; gap: 10px;
+  animation: bcPulse 3s ease-in-out infinite;
+}
+.bc-typo__level:nth-child(1){animation-delay:0s}
+.bc-typo__level:nth-child(2){animation-delay:.25s}
+.bc-typo__level:nth-child(3){animation-delay:.5s}
+.bc-typo__level:nth-child(4){animation-delay:.75s}
+.bc-typo__level:nth-child(5){animation-delay:1s}
+.bc-typo__size {
+  font-family: var(--font-mono); font-size: .44rem; color: rgba(255,255,255,.22);
+  min-width: 28px; letter-spacing: .05em; flex-shrink: 0;
+}
+.bc-typo__text {
+  font-family: var(--font-display); font-weight: 600; line-height: 1;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.bc-typo__level:nth-child(1) .bc-typo__text { font-size: 2.4rem; background: linear-gradient(135deg,#A855F7,#EC4899); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.bc-typo__level:nth-child(2) .bc-typo__text { font-size: 1.5rem; background: linear-gradient(135deg,#A855F7 30%,#EC4899); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.bc-typo__level:nth-child(3) .bc-typo__text { font-size: 1rem; color: rgba(255,255,255,.55); }
+.bc-typo__level:nth-child(4) .bc-typo__text { font-size: .78rem; color: rgba(255,255,255,.35); letter-spacing:.01em; }
+.bc-typo__level:nth-child(5) .bc-typo__text { font-size: .6rem; color: rgba(255,255,255,.22); letter-spacing:.02em; }
+.bc-typo__bar { flex: 1; height: 1px; background: rgba(255,255,255,.05); align-self: center; }
+
+/* Cover 12 — UX / Mobile-first */
+.bc-mobile {
+  background: linear-gradient(135deg, #080f1a 0%, #060d14 100%);
+  display: flex; align-items: center; justify-content: center; gap: 18px;
+  padding: 14px 22px;
+}
+.bc-mob-phone {
+  width: 54px; height: 94px; border: 1.5px solid rgba(14,165,233,.4);
+  border-radius: 11px; position: relative; flex-shrink: 0;
+  background: rgba(14,165,233,.04); overflow: hidden;
+}
+.bc-mob-phone::after {
+  content: ''; position: absolute; bottom: 5px; left: 50%; transform: translateX(-50%);
+  width: 18px; height: 3px; border-radius: 2px; background: rgba(255,255,255,.15);
+}
+.bc-mob-zone {
+  position: absolute; left: 4px; right: 4px; border-radius: 4px;
+  animation: bcPulse 2.5s ease-in-out infinite;
+}
+.bc-mob-zone--hard   { top: 5px;    height: 16px; background: rgba(239,68,68,.18); }
+.bc-mob-zone--mid    { top: 24px;   height: 20px; background: rgba(245,158,11,.16); animation-delay:.4s }
+.bc-mob-zone--easy   { bottom: 12px;height: 36px; background: rgba(16,185,129,.22); animation-delay:.8s }
+.bc-mob-stats { display: flex; flex-direction: column; gap: 9px; }
+.bc-mob-stat {
+  display: flex; align-items: center; gap: 7px;
+  animation: bcPulse 3s ease-in-out infinite;
+}
+.bc-mob-stat:nth-child(2){animation-delay:.5s}
+.bc-mob-stat:nth-child(3){animation-delay:1s}
+.bc-mob-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.bc-mob-stat:nth-child(1) .bc-mob-dot { background:#10B981; box-shadow:0 0 6px rgba(16,185,129,.5) }
+.bc-mob-stat:nth-child(2) .bc-mob-dot { background:#F59E0B; box-shadow:0 0 6px rgba(245,158,11,.4) }
+.bc-mob-stat:nth-child(3) .bc-mob-dot { background:rgba(239,68,68,.85); box-shadow:0 0 6px rgba(239,68,68,.4) }
+.bc-mob-txt { font-family: var(--font-mono); font-size: .47rem; letter-spacing: .04em; line-height:1.4; }
+.bc-mob-stat:nth-child(1) .bc-mob-txt { color:rgba(16,185,129,.85) }
+.bc-mob-stat:nth-child(2) .bc-mob-txt { color:rgba(245,158,11,.75) }
+.bc-mob-stat:nth-child(3) .bc-mob-txt { color:rgba(239,68,68,.65) }
+
+/* Cover 10 — UX / Hick's Law */
+.bc-ux-hick {
+  background: linear-gradient(135deg, #0d0d14 0%, #0a140d 100%);
+  display: flex; align-items: stretch;
+}
+.bc-hk-panel { flex: 1; padding: 12px 14px; display: flex; flex-direction: column; gap: 5px; }
+.bc-hk-panel--simple { border-right: 1px solid rgba(255,255,255,.07); }
+.bc-hk-panel__tag { font-family: var(--font-mono); font-size: .47rem; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 2px; }
+.bc-hk-panel--simple .bc-hk-panel__tag { color: #10B981; }
+.bc-hk-panel--complex .bc-hk-panel__tag { color: rgba(239,68,68,.7); }
+.bc-hk-opt {
+  padding: .28rem .55rem; border-radius: 4px; font-family: var(--font-mono); font-size: .5rem;
+  background: rgba(255,255,255,.05); color: rgba(255,255,255,.28); border: 1px solid rgba(255,255,255,.06);
+  animation: bcPulse 3s ease-in-out infinite;
+}
+.bc-hk-opt--hi { background: rgba(16,185,129,.14); color: #10B981; border-color: rgba(16,185,129,.3); font-weight: 700; }
+.bc-hk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; flex: 1; }
+.bc-hk-mini { border-radius: 3px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.04); animation: bcPulse 3s ease-in-out infinite; }
+.bc-hk-mini:nth-child(even) { animation-delay: .35s; }
+.bc-hk-mini:nth-child(3n) { animation-delay: .7s; }
+.bc-hk-time { font-family: var(--font-mono); font-size: .62rem; font-weight: 700; margin-top: auto; padding-top: 6px; }
+.bc-hk-panel--simple .bc-hk-time { color: #10B981; }
+.bc-hk-panel--complex .bc-hk-time { color: rgba(239,68,68,.75); }
 
 .blog-card__title {
   font-family: var(--font-display);
@@ -420,6 +578,26 @@
   white-space: nowrap;
 }
 .blog-newsletter__btn:hover { opacity: .85; transform: translateY(-1px); }
+
+/* ── Hero showcase ── */
+.blog-showcase {
+  max-width: var(--container);
+  margin: 0 auto 3rem;
+  padding: 0 var(--pad-x);
+}
+.blog-showcase__img {
+  width: 100%;
+  height: 540px;
+  object-fit: cover;
+  object-position: center 75%;
+  display: block;
+  border-radius: 22px;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,.07),
+    0 32px 80px -20px rgba(0,0,0,.65),
+    0 0 70px -15px rgba(124,58,237,.2);
+}
+@media (max-width: 600px) { .blog-showcase__img { border-radius: 14px; } }
 </style>
 </head>
 <body>
@@ -430,13 +608,14 @@
 <div class="progress" aria-hidden="true"><span></span></div>
 
 <header class="nav" id="nav">
-  <a href="index.html" class="nav__logo"><img src="logo/logo_desbryx_sans_texte.png" alt="DEVBYYAS" class="nav__logo-img"></a>
+  <a href="index.html" class="nav__logo"><img src="logo/logo_desbryx_sans_texte.png" alt="dby" class="nav__logo-img"></a>
   <nav class="nav__links">
     <a href="index.html#services">Services</a>
     <a href="index.html#portfolio">Projets</a>
     <a href="index.html#process">Process</a>
     <a href="index.html#pricing">Tarifs</a>
     <a href="blog.html" aria-current="page">Blog</a>
+    <a href="about.html">À propos</a>
     <a href="index.html#faq">FAQ</a>
   </nav>
   <a href="index.html#contact" class="nav__cta"><span>Discuter</span><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 11L11 3M11 3H5M11 3V9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -452,6 +631,11 @@
     <p class="blog-hero__sub">On partage ce qu'on apprend — performance, design, SEO, process. Tout ce qui rend un site meilleur.</p>
   </section>
 
+  <!-- Showcase -->
+  <div class="blog-showcase" data-reveal>
+    <img src="images/GT3cnMyUdw75SuXO.webp" alt="dby — sites qui en mettent plein la vue" class="blog-showcase__img" loading="lazy" width="1456" height="816" />
+  </div>
+
   <!-- Filters -->
   <div class="blog-filters">
     <button class="blog-filter is-active">Tout</button>
@@ -460,6 +644,7 @@
     <button class="blog-filter">Design</button>
     <button class="blog-filter">Process</button>
     <button class="blog-filter">Dev</button>
+    <button class="blog-filter">UX</button>
   </div>
 
   <!-- Articles -->
@@ -469,10 +654,29 @@
     <a href="blog/vitesse-site.html" class="blog-card blog-card--featured" data-reveal>
       <div class="blog-cover">
         <div class="bc-speed">
-          <div class="bc-speed__blob"></div>
-          <div class="bc-speed__blob"></div>
-          <div class="bc-speed__arc"></div>
-          <div class="bc-speed__val">99 / 100</div>
+          <div class="bc-speed__score">
+            <div class="bc-speed__glow"></div>
+            <span class="bc-speed__num">99</span>
+            <span class="bc-speed__sub">/ 100 — lighthouse</span>
+          </div>
+          <div class="bc-speed__metrics">
+            <div class="bc-speed__metric">
+              <div class="bc-speed__metric-top"><span>Performance</span><span>99</span></div>
+              <div class="bc-speed__track"><div class="bc-speed__fill" style="width:99%;background:linear-gradient(90deg,#7C3AED,#a78bfa)"></div></div>
+            </div>
+            <div class="bc-speed__metric">
+              <div class="bc-speed__metric-top"><span>SEO</span><span>100</span></div>
+              <div class="bc-speed__track"><div class="bc-speed__fill" style="width:100%;background:linear-gradient(90deg,#10B981,#06B6D4);animation-delay:.4s"></div></div>
+            </div>
+            <div class="bc-speed__metric">
+              <div class="bc-speed__metric-top"><span>Accessibility</span><span>97</span></div>
+              <div class="bc-speed__track"><div class="bc-speed__fill" style="width:97%;background:linear-gradient(90deg,#EC4899,#F59E0B);animation-delay:.8s"></div></div>
+            </div>
+            <div class="bc-speed__metric">
+              <div class="bc-speed__metric-top"><span>Best Practices</span><span>100</span></div>
+              <div class="bc-speed__track"><div class="bc-speed__fill" style="width:100%;background:linear-gradient(90deg,#F59E0B,#06B6D4);animation-delay:1.2s"></div></div>
+            </div>
+          </div>
         </div>
       </div>
       <div class="blog-card__body">
@@ -484,7 +688,7 @@
         <h2 class="blog-card__title">Les 5 erreurs qui coulent la vitesse de votre site (et comment les corriger)</h2>
         <p class="blog-card__excerpt">Images non compressées, JavaScript bloquant, polices mal chargées, pas de cache, render-blocking CSS... On décortique les 5 coupables les plus fréquents et on donne les correctifs exacts pour atteindre Lighthouse 95+.</p>
         <div class="blog-card__footer">
-          <span>Yassine D. · DEVBYYAS</span>
+          <span>Équipe DBY · dby</span>
           <span class="blog-card__read">Lire l'article →</span>
         </div>
       </div>
@@ -591,6 +795,263 @@
       </div>
     </a>
 
+    <!-- Article 7 -->
+    <a href="blog/scannabilite.html" class="blog-card" data-reveal>
+      <div class="blog-cover">
+        <div class="bc-ux">
+          <svg viewBox="0 0 280 158" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <rect x="16" y="18" width="248" height="6" rx="3" fill="rgba(255,255,255,.13)"/>
+            <rect x="16" y="30" width="220" height="5" rx="2.5" fill="rgba(255,255,255,.09)"/>
+            <rect x="16" y="40" width="230" height="5" rx="2.5" fill="rgba(255,255,255,.08)"/>
+            <rect x="16" y="52" width="168" height="5" rx="2.5" fill="rgba(255,255,255,.07)"/>
+            <rect x="16" y="62" width="148" height="4" rx="2" fill="rgba(255,255,255,.05)"/>
+            <rect x="16" y="70" width="138" height="4" rx="2" fill="rgba(255,255,255,.04)"/>
+            <rect x="16" y="78" width="128" height="4" rx="2" fill="rgba(255,255,255,.04)"/>
+            <rect x="16" y="86" width="118" height="4" rx="2" fill="rgba(255,255,255,.03)"/>
+            <rect x="16" y="94" width="108" height="4" rx="2" fill="rgba(255,255,255,.03)"/>
+            <rect x="16" y="102" width="98" height="4" rx="2" fill="rgba(255,255,255,.03)"/>
+            <defs>
+              <marker id="arrUX" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                <path d="M0,0 L5,3 L0,6" fill="none" stroke="#F97316" stroke-width="1.5"/>
+              </marker>
+            </defs>
+            <line x1="16" y1="21" x2="256" y2="21" stroke="#F97316" stroke-width="2" stroke-linecap="round" marker-end="url(#arrUX)" opacity=".9"><animate attributeName="opacity" values=".9;.4;.9" dur="3s" repeatCount="indefinite"/></line>
+            <line x1="16" y1="21" x2="16" y2="55" stroke="#F97316" stroke-width="2" stroke-linecap="round" opacity=".8"><animate attributeName="opacity" values=".8;.35;.8" dur="3s" begin="0.5s" repeatCount="indefinite"/></line>
+            <line x1="16" y1="55" x2="200" y2="55" stroke="#F97316" stroke-width="2" stroke-linecap="round" marker-end="url(#arrUX)" opacity=".75"><animate attributeName="opacity" values=".75;.3;.75" dur="3s" begin="1s" repeatCount="indefinite"/></line>
+            <line x1="16" y1="55" x2="16" y2="110" stroke="#F97316" stroke-width="2" stroke-linecap="round" stroke-dasharray="4,4" opacity=".5"><animate attributeName="opacity" values=".5;.2;.5" dur="3s" begin="1.5s" repeatCount="indefinite"/></line>
+            <circle cx="16" cy="21" r="5" fill="#F97316" opacity=".9"/><text x="16" y="24.5" font-family="monospace" font-size="6" fill="white" text-anchor="middle" font-weight="bold">1</text>
+            <circle cx="256" cy="21" r="5" fill="#F97316" opacity=".8"/><text x="256" y="24.5" font-family="monospace" font-size="6" fill="white" text-anchor="middle" font-weight="bold">2</text>
+            <circle cx="16" cy="55" r="5" fill="#F97316" opacity=".8"/><text x="16" y="58.5" font-family="monospace" font-size="6" fill="white" text-anchor="middle" font-weight="bold">3</text>
+            <circle cx="200" cy="55" r="5" fill="#F97316" opacity=".7"/><text x="200" y="58.5" font-family="monospace" font-size="6" fill="white" text-anchor="middle" font-weight="bold">4</text>
+            <circle cx="16" cy="110" r="5" fill="rgba(249,115,22,.5)"/><text x="16" y="113.5" font-family="monospace" font-size="6" fill="white" text-anchor="middle" font-weight="bold">5</text>
+            <rect x="92" y="126" width="96" height="16" rx="8" fill="rgba(249,115,22,.12)" stroke="rgba(249,115,22,.3)" stroke-width="1"/>
+            <text x="140" y="137.5" font-family="monospace" font-size="7.5" fill="#F97316" text-anchor="middle" letter-spacing="1.5">F-PATTERN</text>
+          </svg>
+        </div>
+      </div>
+      <div class="blog-card__body">
+        <div class="blog-card__meta">
+          <span class="blog-card__cat blog-card__cat--ux">UX</span>
+          <span>12 Mai 2026</span>
+          <span>· 5 min</span>
+        </div>
+        <h2 class="blog-card__title">Tes visiteurs ne lisent pas ton site — ils le scannent</h2>
+        <p class="blog-card__excerpt">F-pattern, Z-pattern, points de fixation oculaire... La science de la lecture explique pourquoi votre contenu est ignoré — et comment le réécrire pour être vu.</p>
+        <div class="blog-card__footer">
+          <span>12 Mai 2026</span>
+          <span class="blog-card__read">Lire →</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Article 8 — UX / CTA -->
+    <a href="blog/cta-invisible.html" class="blog-card" data-reveal>
+      <div class="blog-cover">
+        <div class="bc-ux-cta">
+          <div class="bc-ctac-panel bc-ctac-panel--bad">
+            <span class="bc-ctac-label">Avant</span>
+            <div class="bc-ctac-btn bc-ctac-btn--bad">En savoir plus</div>
+            <span class="bc-ctac-rate bc-ctac-rate--bad">CTR 0.8%</span>
+          </div>
+          <span class="bc-ctac-sep">→</span>
+          <div class="bc-ctac-panel bc-ctac-panel--good">
+            <span class="bc-ctac-label">Après</span>
+            <div class="bc-ctac-btn bc-ctac-btn--good">Commencer →</div>
+            <span class="bc-ctac-rate bc-ctac-rate--good">CTR 4.3%</span>
+          </div>
+        </div>
+      </div>
+      <div class="blog-card__body">
+        <div class="blog-card__meta">
+          <span class="blog-card__cat blog-card__cat--ux">UX</span>
+          <span>2 Juin 2026</span>
+          <span>· 4 min</span>
+        </div>
+        <h2 class="blog-card__title">Ton CTA est invisible — et tes visiteurs partent sans cliquer</h2>
+        <p class="blog-card__excerpt">Couleur, contraste, texte, placement... On décortique les 4 erreurs qui font rater votre bouton d'action — et les corrections exactes pour doubler votre taux de clic.</p>
+        <div class="blog-card__footer">
+          <span>2 Juin 2026</span>
+          <span class="blog-card__read">Lire →</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Article 9 — UX / 50ms -->
+    <a href="blog/50-millisecondes.html" class="blog-card" data-reveal>
+      <div class="blog-cover">
+        <div class="bc-ux-first">
+          <div class="bc-fst-hero">
+            <span class="bc-fst-num">50</span>
+            <span class="bc-fst-unit">ms</span>
+          </div>
+          <div class="bc-fst-timeline">
+            <div class="bc-fst-stop">
+              <span class="bc-fst-time">50ms</span>
+              <div class="bc-fst-dot"></div>
+              <span class="bc-fst-desc">Esthé&shy;tique</span>
+            </div>
+            <div class="bc-fst-bar"></div>
+            <div class="bc-fst-stop">
+              <span class="bc-fst-time">200ms</span>
+              <div class="bc-fst-dot"></div>
+              <span class="bc-fst-desc">Crédi&shy;bilité</span>
+            </div>
+            <div class="bc-fst-bar"></div>
+            <div class="bc-fst-stop">
+              <span class="bc-fst-time">3s</span>
+              <div class="bc-fst-dot"></div>
+              <span class="bc-fst-desc">Déci&shy;sion</span>
+            </div>
+            <div class="bc-fst-bar"></div>
+            <div class="bc-fst-stop">
+              <span class="bc-fst-time">8s</span>
+              <div class="bc-fst-dot"></div>
+              <span class="bc-fst-desc">Abandon</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="blog-card__body">
+        <div class="blog-card__meta">
+          <span class="blog-card__cat blog-card__cat--ux">UX</span>
+          <span>15 Juin 2026</span>
+          <span>· 6 min</span>
+        </div>
+        <h2 class="blog-card__title">50 millisecondes : comment ton site est jugé avant d'être lu</h2>
+        <p class="blog-card__excerpt">La recherche Lindgaard (2006) le prouve : votre crédibilité est évaluée en un clin d'œil, bien avant que votre texte soit lu. Ce que le cerveau mesure — et comment passer ce test instantané.</p>
+        <div class="blog-card__footer">
+          <span>15 Juin 2026</span>
+          <span class="blog-card__read">Lire →</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Article 11 — Design / Typographie -->
+    <a href="blog/typographie.html" class="blog-card" data-reveal>
+      <div class="blog-cover">
+        <div class="bc-typo">
+          <div class="bc-typo__level">
+            <span class="bc-typo__size">64px</span>
+            <span class="bc-typo__text">Aa</span>
+            <div class="bc-typo__bar"></div>
+          </div>
+          <div class="bc-typo__level">
+            <span class="bc-typo__size">40px</span>
+            <span class="bc-typo__text">Titre principal</span>
+            <div class="bc-typo__bar"></div>
+          </div>
+          <div class="bc-typo__level">
+            <span class="bc-typo__size">24px</span>
+            <span class="bc-typo__text">Sous-titre H2</span>
+            <div class="bc-typo__bar"></div>
+          </div>
+          <div class="bc-typo__level">
+            <span class="bc-typo__size">16px</span>
+            <span class="bc-typo__text">Corps de texte — lisible &amp; confortable à lire</span>
+            <div class="bc-typo__bar"></div>
+          </div>
+          <div class="bc-typo__level">
+            <span class="bc-typo__size">12px</span>
+            <span class="bc-typo__text">Légende · métadonnée · label discret</span>
+            <div class="bc-typo__bar"></div>
+          </div>
+        </div>
+      </div>
+      <div class="blog-card__body">
+        <div class="blog-card__meta">
+          <span class="blog-card__cat blog-card__cat--design">Design</span>
+          <span>18 Juin 2026</span>
+          <span>· 7 min</span>
+        </div>
+        <h2 class="blog-card__title">Typographie web : les 6 règles qui distinguent le pro de l'amateur</h2>
+        <p class="blog-card__excerpt">Échelle modulaire, line-height optimal, pairing de polices, largeur de colonne... Six règles que les pros appliquent intuitivement — et qui transforment un site banal en interface premium.</p>
+        <div class="blog-card__footer">
+          <span>18 Juin 2026</span>
+          <span class="blog-card__read">Lire →</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Article 10 — UX / Hick's Law -->
+    <a href="blog/hicks-law.html" class="blog-card" data-reveal>
+      <div class="blog-cover">
+        <div class="bc-ux-hick">
+          <div class="bc-hk-panel bc-hk-panel--simple">
+            <span class="bc-hk-panel__tag">3 options ✓</span>
+            <div class="bc-hk-opt bc-hk-opt--hi">Essai gratuit</div>
+            <div class="bc-hk-opt" style="animation-delay:.5s">Pro — 49€/m</div>
+            <div class="bc-hk-opt" style="animation-delay:1s">Premium</div>
+            <span class="bc-hk-time">→ 0.8s</span>
+          </div>
+          <div class="bc-hk-panel bc-hk-panel--complex">
+            <span class="bc-hk-panel__tag">12 options ✗</span>
+            <div class="bc-hk-grid">
+              <div class="bc-hk-mini"></div><div class="bc-hk-mini"></div>
+              <div class="bc-hk-mini"></div><div class="bc-hk-mini"></div>
+              <div class="bc-hk-mini"></div><div class="bc-hk-mini"></div>
+              <div class="bc-hk-mini"></div><div class="bc-hk-mini"></div>
+              <div class="bc-hk-mini"></div><div class="bc-hk-mini"></div>
+              <div class="bc-hk-mini"></div><div class="bc-hk-mini"></div>
+            </div>
+            <span class="bc-hk-time">→ 3.4s</span>
+          </div>
+        </div>
+      </div>
+      <div class="blog-card__body">
+        <div class="blog-card__meta">
+          <span class="blog-card__cat blog-card__cat--ux">UX</span>
+          <span>30 Juin 2026</span>
+          <span>· 5 min</span>
+        </div>
+        <h2 class="blog-card__title">Hick's Law : pourquoi 12 options dans ton menu tuent tes conversions</h2>
+        <p class="blog-card__excerpt">Chaque option supplémentaire double le temps de décision. La loi de Hick explique le paradoxe du choix sur le web — et pourquoi simplifier votre navigation peut tripler vos conversions.</p>
+        <div class="blog-card__footer">
+          <span>30 Juin 2026</span>
+          <span class="blog-card__read">Lire →</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Article 12 — UX / Mobile-first -->
+    <a href="blog/mobile-first.html" class="blog-card" data-reveal>
+      <div class="blog-cover">
+        <div class="bc-mobile">
+          <div class="bc-mob-phone">
+            <div class="bc-mob-zone bc-mob-zone--hard"></div>
+            <div class="bc-mob-zone bc-mob-zone--mid"></div>
+            <div class="bc-mob-zone bc-mob-zone--easy"></div>
+          </div>
+          <div class="bc-mob-stats">
+            <div class="bc-mob-stat">
+              <div class="bc-mob-dot"></div>
+              <span class="bc-mob-txt">Zone facile<br>✓ CTA ici</span>
+            </div>
+            <div class="bc-mob-stat">
+              <div class="bc-mob-dot"></div>
+              <span class="bc-mob-txt">Extension<br>± acceptable</span>
+            </div>
+            <div class="bc-mob-stat">
+              <div class="bc-mob-dot"></div>
+              <span class="bc-mob-txt">Hors portée<br>✗ erreur fatale</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="blog-card__body">
+        <div class="blog-card__meta">
+          <span class="blog-card__cat blog-card__cat--ux">UX</span>
+          <span>5 Juil 2026</span>
+          <span>· 8 min</span>
+        </div>
+        <h2 class="blog-card__title">Mobile-first : les 5 erreurs qui font fuir 67 % de vos visiteurs</h2>
+        <p class="blog-card__excerpt">Touch targets trop petits, texte illisible, CTA hors portée du pouce... 67 % du trafic vient du mobile, mais la plupart des sites sont encore pensés pour desktop. Les 5 erreurs à corriger maintenant.</p>
+        <div class="blog-card__footer">
+          <span>5 Juil 2026</span>
+          <span class="blog-card__read">Lire →</span>
+        </div>
+      </div>
+    </a>
+
     <!-- Article 6 -->
     <a href="blog/lighthouse-checklist.html" class="blog-card" data-reveal>
       <div class="blog-cover">
@@ -648,7 +1109,7 @@
 
 <footer class="footer">
   <div class="footer__top">
-    <a href="index.html" class="footer__logo"><img src="logo/logo_desbryx_sans_texte.png" alt="DEVBYYAS" class="nav__logo-img"></a>
+    <a href="index.html" class="footer__logo"><img src="logo/logo_desbryx_sans_texte.png" alt="dby" class="nav__logo-img"></a>
     <nav class="footer__nav">
       <a href="index.html#services">Services</a>
       <a href="index.html#portfolio">Projets</a>
@@ -659,13 +1120,14 @@
     </nav>
     <ul class="footer__socials"><li><a href="#">Instagram</a></li><li><a href="#">X</a></li><li><a href="#">LinkedIn</a></li><li><a href="#">GitHub</a></li></ul>
   </div>
-  <div class="footer__bottom"><span>© 2026 DEVBYYAS — Tous droits réservés.</span><span class="footer__egg">Site conçu et codé à la main.</span></div>
+  <div class="footer__bottom"><span>© 2026 dby — Tous droits réservés.</span><span class="footer__egg">Site conçu et codé à la main.</span></div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.0.42/dist/lenis.min.js" defer></script>
 <script src="script.js" defer></script>
+<script src="i18n.js" defer></script>
 
 <script>
 /* Filter tabs — visual only */
